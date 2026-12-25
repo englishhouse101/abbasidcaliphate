@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Abbasid Caliphate: Golden Age of Baghdad — Interactive English Learning</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FDFBF7',
+            sand: '#F5EFE6',
+            clay: '#C86D51',
+            clayDark: '#A85238',
+            ochre: '#E6A15C',
+            sage: '#5E8B7E',
+            sageDark: '#436B5F',
+            ink: '#2C2A29',
+            muted: '#6E6A66',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #2C2A29;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .watercolor-paper {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 224, 150, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(164, 212, 228, 0.35), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(190, 214, 178, 0.4), transparent 55%),
+        #FDFBF7;
+    }
+
+    .story-word {
+      display: inline;
+      padding: 1px 2px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .story-word:hover {
+      background-color: #FDE68A;
+      color: #78350F;
+    }
+    .story-word.active-word {
+      background-color: #F59E0B;
+      color: #FFFFFF;
+    }
+
+    .perspective-1000 { perspective: 1200px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- WELCOME COVER SCREEN                                                  -->
+  <!-- ===================================================================== -->
+  <div id="cover-screen" class="min-h-screen flex flex-col justify-between w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <div class="my-auto bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-amber-200/90">
+      <div class="relative w-full aspect-[21/9] sm:aspect-[24/8] min-h-[180px] max-h-[290px] overflow-hidden watercolor-paper">
+        <div id="cover-svg-wrapper" class="w-full h-full"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-transparent"></div>
+      </div>
+
+      <div class="p-6 sm:p-10 text-center space-y-6 bg-gradient-to-b from-white via-paper to-sand/50">
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-stone-600 mb-2">
+            English House 101 <span class="normal-case font-serif italic font-light tracking-normal text-clayDark ml-1 text-[11px] sm:text-xs">by Ahmad Dahlan (Alan)</span>
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/70">
+            <span>🌙📜</span> Interactive History &amp; English Lesson
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight">
+            The Abbasid Caliphate: Golden Age of Baghdad
+          </h1>
+          <p class="font-serif italic text-base sm:text-lg text-stone-600">
+            House of Wisdom, Al-Khwarizmi, Science &amp; the Simple Past Tense
+          </p>
+        </div>
+
+        <form onsubmit="handleStartLearning(event)" class="max-w-md mx-auto space-y-4 text-left bg-white p-5 sm:p-6 rounded-2xl border border-amber-200 shadow-sm">
+          <div>
+            <label for="cover-student-name" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+              Student Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="cover-student-name"
+              type="text"
+              required
+              placeholder="Type your full name to begin..."
+              oninput="syncStudentName(this.value)"
+              class="w-full px-4 py-3 text-sm sm:text-base rounded-xl border-2 border-amber-300/90 bg-paper focus:bg-white focus:outline-none focus:border-clay transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+          >
+            <span>Start Learning</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN LEARNING WORKSPACE                                               -->
+  <!-- ===================================================================== -->
+  <div id="main-app-container" class="hidden w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col">
+
+    <!-- HEADER & PANORAMIC PAPER-CUT/WATERCOLOR BANNER -->
+    <header class="rounded-3xl overflow-hidden shadow-md border border-amber-200/80 bg-white mb-5">
+      <div class="relative w-full aspect-[24/6] sm:aspect-[28/6] min-h-[145px] max-h-[220px] overflow-hidden watercolor-paper">
+        <!-- Panoramic Watercolor/Paper-Cut SVG Banner: Baghdad domes/arches, desert hills, scholar scrolls & stars -->
+        <svg id="default-watercolor-svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+          <defs>
+            <linearGradient id="baghdadSkyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2E4B57" />
+              <stop offset="48%" stop-color="#5E8B7E" />
+              <stop offset="100%" stop-color="#E6A15C" />
+            </linearGradient>
+            <linearGradient id="desertHill1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DFC19A" />
+              <stop offset="100%" stop-color="#C89F72" />
+            </linearGradient>
+            <linearGradient id="desertHill2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C86D51" />
+              <stop offset="100%" stop-color="#A85238" />
+            </linearGradient>
+            <filter id="cutoutShadow" x="-15%" y="-15%" width="135%" height="145%">
+              <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#2C2A29" flood-opacity="0.22" />
+            </filter>
+          </defs>
+          <!-- Twilight-to-gold sky -->
+          <rect width="1200" height="320" fill="url(#baghdadSkyGrad)" />
+
+          <!-- Golden crescent moon & astronomy stars -->
+          <g fill="#FDF3D0">
+            <path d="M168,62 A28,28 0 1,0 198,98 A22,22 0 1,1 168,62 Z" />
+            <circle cx="95" cy="52" r="2.6" opacity="0.9" />
+            <circle cx="242" cy="48" r="3" opacity="0.95" />
+            <circle cx="330" cy="84" r="2.2" opacity="0.8" />
+            <circle cx="480" cy="42" r="2.8" opacity="0.9" />
+            <circle cx="660" cy="56" r="2.4" opacity="0.85" />
+            <circle cx="810" cy="40" r="3" opacity="0.9" />
+            <circle cx="965" cy="68" r="2.5" opacity="0.8" />
+            <circle cx="1095" cy="46" r="3.2" opacity="0.95" />
+            <!-- Eight-pointed star (Rub el Hizb motif) -->
+            <g transform="translate(1030,86) scale(0.9)" opacity="0.75">
+              <rect x="-12" y="-12" width="24" height="24" rx="2" fill="none" stroke="#FDF3D0" stroke-width="2" />
+              <rect x="-12" y="-12" width="24" height="24" rx="2" fill="none" stroke="#FDF3D0" stroke-width="2" transform="rotate(45)" />
+            </g>
+          </g>
+
+          <!-- Flowing Tigris River shimmer -->
+          <path d="M0,262 Q320,248 640,268 T1200,254 L1200,320 L0,320 Z" fill="#436B5F" opacity="0.7" />
+          <path d="M0,278 Q280,266 600,282 T1200,272 L1200,320 L0,320 Z" fill="#5E8B7E" opacity="0.55" />
+
+          <!-- Desert hills -->
+          <path d="M0,238 Q220,178 460,224 T920,206 T1200,228 L1200,320 L0,320 Z" fill="url(#desertHill1)" />
+          <path d="M0,258 Q300,222 610,256 T1200,236 L1200,320 L0,320 Z" fill="url(#desertHill2)" opacity="0.9" />
+
+          <!-- Baghdad Domes, Minarets & Arches (Centerpiece) -->
+          <g filter="url(#cutoutShadow)">
+            <!-- Left Minaret -->
+            <rect x="430" y="102" width="22" height="145" rx="3" fill="#F5EFE6" />
+            <polygon points="426,102 441,72 456,102" fill="#E6A15C" />
+            <circle cx="441" cy="68" r="4" fill="#FDF3D0" />
+
+            <!-- Main House of Wisdom Dome -->
+            <rect x="492" y="168" width="216" height="82" rx="6" fill="#FDFBF7" />
+            <path d="M518,168 C518,92 682,92 682,168 Z" fill="#E6A15C" />
+            <path d="M598,94 L602,94 L600,68 Z" fill="#FDF3D0" />
+            <circle cx="600" cy="66" r="5" fill="#FDF3D0" />
+
+            <!-- Horseshoe Arches along facade -->
+            <path d="M514,250 L514,212 A16,16 0 0,1 546,212 L546,250 Z" fill="#436B5F" />
+            <path d="M562,250 L562,200 A22,22 0 0,1 606,200 L606,250 Z" fill="#2E4B57" />
+            <path d="M622,250 L622,212 A16,16 0 0,1 654,212 L654,250 Z" fill="#436B5F" />
+            <path d="M666,250 L666,216 A13,13 0 0,1 692,216 L692,250 Z" fill="#5E8B7E" />
+
+            <!-- Secondary domes -->
+            <path d="M456,184 C456,144 504,144 504,184 Z" fill="#C86D51" />
+            <rect x="454" y="184" width="52" height="66" rx="3" fill="#F5EFE6" />
+            <path d="M698,186 C698,146 746,146 746,186 Z" fill="#5E8B7E" />
+            <rect x="696" y="186" width="52" height="64" rx="3" fill="#F5EFE6" />
+
+            <!-- Right Minaret -->
+            <rect x="752" y="108" width="22" height="140" rx="3" fill="#F5EFE6" />
+            <polygon points="748,108 763,78 778,108" fill="#C86D51" />
+            <circle cx="763" cy="74" r="4" fill="#FDF3D0" />
+          </g>
+
+          <!-- Scholar Scroll & Astrolabe decorative paper-cut motif (Right) -->
+          <g transform="translate(920,175) rotate(-8)" filter="url(#cutoutShadow)">
+            <rect x="0" y="10" width="110" height="58" rx="6" fill="#FDFBF7" />
+            <rect x="-8" y="4" width="14" height="70" rx="6" fill="#E6A15C" />
+            <rect x="104" y="4" width="14" height="70" rx="6" fill="#E6A15C" />
+            <line x1="20" y1="26" x2="90" y2="26" stroke="#C86D51" stroke-width="3" stroke-linecap="round" />
+            <line x1="20" y1="39" x2="82" y2="39" stroke="#5E8B7E" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="20" y1="52" x2="72" y2="52" stroke="#C86D51" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Soft cloud layer -->
+          <g fill="#FDFBF7" opacity="0.28">
+            <ellipse cx="260" cy="112" rx="95" ry="18" />
+            <ellipse cx="880" cy="118" rx="110" ry="18" />
+          </g>
+        </svg>
+
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/25 to-stone-900/10 flex flex-col justify-end p-4 sm:p-6">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-200 mb-0.5">Interactive Lesson</span>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">English House 101</h1>
+          <p class="font-serif italic font-light text-white text-xs sm:text-sm">by Ahmad Dahlan (Alan)</p>
+        </div>
+      </div>
+
+      <div class="bg-sand/70 px-4 sm:px-6 py-2.5 border-t border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1">
+          <label for="student-name-input" class="text-xs font-semibold uppercase tracking-wider text-stone-600 whitespace-nowrap">Student:</label>
+          <input
+            id="student-name-input"
+            type="text"
+            placeholder="Student name..."
+            oninput="syncStudentName(this.value)"
+            class="w-full max-w-xs px-3 py-1 text-sm font-semibold rounded-xl border border-amber-300/90 bg-white focus:outline-none focus:ring-2 focus:ring-clay/40"
+          />
+        </div>
+        <div class="flex items-center gap-2 text-xs font-medium text-stone-600">
+          <span>Progress:</span>
+          <span id="header-progress-badge" class="px-2.5 py-1 rounded-full bg-amber-200/80 text-amber-950 font-bold">0 / 4 Required</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- UNIFIED HAMBURGER NAVIGATION -->
+    <nav aria-label="Learning Sections" class="relative mb-5">
+      <div class="flex items-center justify-between gap-3 bg-white border border-amber-200/80 rounded-2xl px-4 py-2.5 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Section:</span>
+          <span id="nav-active-label" class="text-sm sm:text-base font-bold text-stone-900 truncate">📖 Read &amp; Tap</span>
+        </div>
+        <button
+          id="hamburger-toggle-btn"
+          type="button"
+          onclick="toggleHamburgerMenu()"
+          aria-expanded="false"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-sm font-bold shadow-sm transition active:scale-95 shrink-0"
+        >
+          <span id="hamburger-icon">☰</span>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <div id="hamburger-menu-panel" class="hidden absolute right-0 left-0 sm:left-auto sm:w-80 top-full mt-2 z-30 bg-white border-2 border-amber-200 rounded-2xl shadow-xl p-2 space-y-1">
+        <p class="px-3 pt-1.5 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Study &amp; Learn</p>
+        <button type="button" onclick="selectMenuTab('story')" id="tab-btn-story" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-clay text-white"><span>📖 Read &amp; Tap</span></button>
+        <button type="button" onclick="selectMenuTab('flashcards')" id="tab-btn-flashcards" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"><span>🗂️ Flashcards (20)</span></button>
+        <button type="button" onclick="selectMenuTab('grammar')" id="tab-btn-grammar" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"><span>📚 Grammar Notes</span></button>
+        <div class="border-t border-stone-100 my-1"></div>
+        <p class="px-3 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-clayDark">Required Exercises (4)</p>
+        <button type="button" onclick="selectMenuTab('quiz')" id="tab-btn-quiz" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">❓ Comprehension (15)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-quiz" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('typein')" id="tab-btn-typein" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">⌨️ Type-In Questions (10)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-typein" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('pastpractice')" id="tab-btn-pastpractice" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">⏳ Simple Past Practice (5)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-pastpractice" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('opinion')" id="tab-btn-opinion" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">💭 Opinion &amp; Discussion (5)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">Required</span>
+            <span id="badge-opinion" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <div class="border-t border-stone-100 my-1"></div>
+        <p class="px-3 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-sageDark">Optional Practice (3)</p>
+        <button type="button" onclick="selectMenuTab('verbs')" id="tab-btn-verbs" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">✍️ Irregular Verbs (40)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-stone-100 text-stone-600 font-semibold">Optional</span>
+            <span id="badge-verbs" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('writing')" id="tab-btn-writing" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">📝 Writing (80+ words)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-stone-100 text-stone-600 font-semibold">Optional</span>
+            <span id="badge-writing" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <button type="button" onclick="selectMenuTab('speaking')" id="tab-btn-speaking" class="menu-tab-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50">
+          <span class="truncate">🎙️ Speaking (10)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-stone-100 text-stone-600 font-semibold">Optional</span>
+            <span id="badge-speaking" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-bold">✓</span>
+          </span>
+        </button>
+        <div class="border-t border-stone-100 my-1"></div>
+        <button type="button" onclick="selectMenuTab('summary')" id="tab-btn-summary" class="menu-tab-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"><span>🏆 Result &amp; Send</span></button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: READ & TAP -->
+    <section id="section-story" class="tab-section space-y-4">
+      <div id="howto-story" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
+        <span>💡</span>
+        <p><strong>How to Read &amp; Tap:</strong> Tap or click any word in the passage to hear American English pronunciation and see its English &amp; Bahasa Indonesia meaning.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <article id="story-container" class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-amber-200/80 font-serif text-base sm:text-lg leading-relaxed text-stone-800 space-y-4"></article>
+        <aside id="story-flashcard-slot" class="lg:col-span-5 lg:sticky lg:top-4 space-y-4"></aside>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="switchTab('grammar')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow transition">
+          Continue to Grammar Notes <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLASHCARDS -->
+    <section id="section-flashcards" class="tab-section hidden space-y-5">
+      <div id="fc-panel-wrapper" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900">Key Words &amp; Phrases (20)</h2>
+          <div class="flex items-center gap-1.5">
+            <span id="fc-counter" class="px-2.5 py-1 rounded-xl bg-sand text-stone-800 font-bold text-xs">1 / 20</span>
+            <button type="button" onclick="shuffleFlashcards()" class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-semibold">🔀 Shuffle</button>
+            <button type="button" onclick="toggleHowTo('flashcards')" class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-flashcards" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Tap the card to flip between the term and definition. Toggle Bahasa Indonesia on the back.
+        </div>
+        <div class="perspective-1000 w-full h-60 sm:h-64 cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="fc-inner" class="flip-card-inner">
+            <div class="flip-card-front bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-200 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
+              <span id="fc-pos" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-clay/10 text-clay">Noun</span>
+              <h3 id="fc-word" class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Caliphate</h3>
+              <button type="button" onclick="event.stopPropagation(); speakText(currentFlashcard().word, 'en-US')" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-100 border border-amber-200 text-xs font-bold">🔊 Listen Pronunciation</button>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-teal-50 via-white to-emerald-50 border-2 border-sage/40 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sageDark">English Meaning</span>
+              <p id="fc-english" class="font-serif text-base sm:text-lg font-semibold text-stone-900"></p>
+              <button type="button" onclick="event.stopPropagation(); toggleFlashcardIndo()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">
+                🇮🇩 <span id="fc-indo-toggle-label">Show Bahasa Indonesia</span>
+              </button>
+              <div id="fc-indo-box" class="hidden w-full max-w-xs p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+                <span id="fc-indonesian" class="text-sm font-bold text-stone-900"></span>
+                <button type="button" onclick="event.stopPropagation(); speakText(currentFlashcard().indonesian, 'id-ID')" class="text-xs font-semibold text-amber-900 hover:underline">🔊 Dengar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <button type="button" onclick="prevFlashcard()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs sm:text-sm font-semibold">← Prev</button>
+          <button type="button" onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs sm:text-sm font-bold">🔄 Flip Card</button>
+          <button type="button" onclick="nextFlashcard()" class="px-3.5 py-2 rounded-xl bg-sage hover:bg-sageDark text-white text-xs sm:text-sm font-semibold">Next →</button>
+        </div>
+      </div>
+      <div id="fc-continue-bar" class="flex justify-end">
+        <button onclick="switchTab('grammar')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow">Continue to Grammar Notes →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GRAMMAR NOTES (SIMPLE PAST TENSE) -->
+    <section id="section-grammar" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-6">
+        <div class="border-b border-stone-200 pb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Grammar Notes: Simple Past Tense</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Describing completed historical events, achievements, and timelines.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <h3 class="font-serif font-bold text-sm text-clayDark">A. When Do We Use It?</h3>
+            <p class="text-stone-700">For actions that started and finished in the past. <em>The Abbasid Caliphate began in 750 CE.</em></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-1.5">
+            <h3 class="font-serif font-bold text-sm text-sageDark">B. Regular Verbs (+ -ed)</h3>
+            <p class="text-stone-700">found → <strong>founded</strong>, translate → <strong>translated</strong>, attack → <strong>attacked</strong>, develop → <strong>developed</strong>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-1.5">
+            <h3 class="font-serif font-bold text-sm text-clayDark">C. Irregular Verbs (V2)</h3>
+            <p class="text-stone-700">begin → <strong>began</strong>, become → <strong>became</strong>, come → <strong>came</strong>, write → <strong>wrote</strong>, make → <strong>made</strong>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sand/70 border border-amber-200 space-y-1.5">
+            <h3 class="font-serif font-bold text-sm text-stone-900">D. Past of "Be" (was/were)</h3>
+            <p class="text-stone-700"><em>Baghdad <strong>was</strong> a famous city.</em><br /><em>Beautiful buildings <strong>were</strong> constructed.</em></p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-serif text-lg font-bold text-stone-900">Historical Examples from the Passage</h3>
+          <div class="overflow-x-auto rounded-2xl border border-amber-200">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-sand/90 text-stone-800">
+                <tr>
+                  <th class="px-4 py-2.5 font-bold">Base Verb (V1)</th>
+                  <th class="px-4 py-2.5 font-bold">Simple Past (V2)</th>
+                  <th class="px-4 py-2.5 font-bold">Type</th>
+                  <th class="px-4 py-2.5 font-bold">Example Sentence</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-100 bg-white text-stone-700">
+                <tr><td class="px-4 py-2 font-medium">begin</td><td class="px-4 py-2 font-bold text-clayDark">began</td><td class="px-4 py-2">Irregular</td><td class="px-4 py-2">The Abbasid Caliphate began in 750 CE.</td></tr>
+                <tr><td class="px-4 py-2 font-medium">defeat</td><td class="px-4 py-2 font-bold text-sageDark">defeated</td><td class="px-4 py-2">Regular</td><td class="px-4 py-2">The Abbasids defeated the Umayyad Caliphate.</td></tr>
+                <tr><td class="px-4 py-2 font-medium">found</td><td class="px-4 py-2 font-bold text-sageDark">founded</td><td class="px-4 py-2">Regular</td><td class="px-4 py-2">Al-Mansur founded Baghdad in 762 CE.</td></tr>
+                <tr><td class="px-4 py-2 font-medium">become</td><td class="px-4 py-2 font-bold text-clayDark">became</td><td class="px-4 py-2">Irregular</td><td class="px-4 py-2">Harun al-Rashid became caliph in 786 CE.</td></tr>
+                <tr><td class="px-4 py-2 font-medium">translate</td><td class="px-4 py-2 font-bold text-sageDark">translated</td><td class="px-4 py-2">Regular</td><td class="px-4 py-2">Scholars translated books into Arabic.</td></tr>
+                <tr><td class="px-4 py-2 font-medium">write</td><td class="px-4 py-2 font-bold text-clayDark">wrote</td><td class="px-4 py-2">Irregular</td><td class="px-4 py-2">Doctors wrote medical books.</td></tr>
+                <tr><td class="px-4 py-2 font-medium">attack</td><td class="px-4 py-2 font-bold text-sageDark">attacked</td><td class="px-4 py-2">Regular</td><td class="px-4 py-2">The Mongols attacked Baghdad in 1258 CE.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="switchTab('quiz')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm shadow">Continue to Comprehension Quiz →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXERCISE 1 COMPREHENSION QUIZ (15) -->
+    <section id="section-quiz" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 1: Reading Comprehension (15)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Choose the correct answer: A, B, C, or D.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm"></span>
+            <button type="button" onclick="toggleHowTo('quiz')" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-quiz" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Answer all 15 questions and click Submit Quiz to reveal your score. Use Change Answers to revise or Reset to clear.
+        </div>
+        <div id="quiz-questions-list" class="space-y-4"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetQuiz()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="quiz-edit-btn" type="button" onclick="enableQuizEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="quiz-submit-btn" type="button" onclick="submitQuiz()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EXERCISE 2 TYPE-IN QUESTIONS (10) -->
+    <section id="section-typein" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 2: Type-In Questions (10)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Answer the questions using complete sentences based on the passage.</p>
+          </div>
+          <span id="typein-status-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">✓ Submitted (10 / 10)</span>
+        </div>
+        <div id="typein-questions-list" class="space-y-3"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetTypeIn()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="typein-edit-btn" type="button" onclick="enableTypeInEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="typein-submit-btn" type="button" onclick="submitTypeIn()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Type-In Questions</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: EXERCISE 3 SIMPLE PAST GRAMMAR PRACTICE (5) -->
+    <section id="section-pastpractice" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 3: Simple Past Tense Practice (5)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Complete each sentence with the correct Simple Past form of the verb in brackets.</p>
+          </div>
+          <span id="pastpractice-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm"></span>
+        </div>
+        <div id="pastpractice-questions-list" class="space-y-3"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetPastPractice()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="pastpractice-edit-btn" type="button" onclick="enablePastPracticeEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="pastpractice-submit-btn" type="button" onclick="submitPastPractice()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Grammar Practice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EXERCISE 4 OPINION & DISCUSSION (5) -->
+    <section id="section-opinion" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Exercise 4: Opinion &amp; Discussion (5)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Required • Give your own answers and explain your reasons.</p>
+          </div>
+          <span id="opinion-status-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">✓ Submitted (5 / 5)</span>
+        </div>
+        <div id="opinion-questions-list" class="space-y-3"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetOpinion()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="opinion-edit-btn" type="button" onclick="enableOpinionEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="opinion-submit-btn" type="button" onclick="submitOpinion()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Opinion &amp; Discussion</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: OPTIONAL IRREGULAR VERBS (40 VERBS / 80 PTS) -->
+    <section id="section-verbs" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Irregular Verbs Practice (40 Verbs: V2 &amp; V3)</h2>
+            <p class="text-xs sm:text-sm text-stone-500">Optional • Enter both Past Simple (V2) and Past Participle (V3) — 80 points total.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="verbs-score-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm"></span>
+            <button type="button" onclick="toggleHowTo('verbs')" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">❓ How to</button>
+          </div>
+        </div>
+        <div id="howto-verbs" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-950">
+          Fill both V2 and V3 for any or all 40 irregular verbs. Type directly or click <strong>Show Word Bank</strong> to tap words into the active box.
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="verbs-bank-toggle-btn" onclick="toggleVerbsBank()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300 transition">
+              <span>📦</span> <span id="verbs-bank-toggle-label">Show Word Bank</span>
+            </button>
+            <span id="verbs-active-indicator" class="hidden px-2.5 py-1 rounded-full bg-teal-100 text-teal-900 text-[11px] font-bold">Active: #1 Be (V2)</span>
+          </div>
+          <div id="verbs-bank-panel" class="hidden sticky top-2 z-20 p-3.5 rounded-2xl bg-sand/95 backdrop-blur border border-amber-200 shadow-xs space-y-2 max-h-48 overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-stone-600">Shuffled V2 &amp; V3 Word Bank — tap to fill active box</span>
+              <button type="button" onclick="shuffleVerbsBank()" class="px-2 py-0.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">🔀 Shuffle</button>
+            </div>
+            <div id="verbs-word-bank" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="verbs-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-stone-200">
+          <button type="button" onclick="resetVerbs()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="verbs-edit-btn" type="button" onclick="enableVerbsEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="verbs-submit-btn" type="button" onclick="submitVerbs()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Irregular Verbs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: OPTIONAL WRITING (80+ WORDS) -->
+    <section id="section-writing" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Writing Practice (Optional, 80+ words)</h2>
+          <span id="writing-word-count-badge" class="px-3 py-1 rounded-xl bg-amber-100 font-bold text-xs sm:text-sm">0 / 80 words</span>
+        </div>
+        <textarea id="writing-textarea" rows="6" oninput="handleWritingInput(this.value)" placeholder="Write a paragraph about why Baghdad became a center of learning and science during the Abbasid Golden Age..." class="w-full p-4 rounded-2xl border-2 border-amber-200 bg-paper focus:bg-white focus:outline-none focus:border-sage text-sm"></textarea>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button type="button" onclick="resetWriting()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">↺ Reset</button>
+          <button id="writing-edit-btn" type="button" onclick="enableWritingEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Edit</button>
+          <button id="writing-submit-btn" type="button" onclick="submitWriting()" disabled class="px-6 py-3 rounded-2xl bg-stone-300 text-stone-500 font-bold text-sm cursor-not-allowed">Submit Writing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: OPTIONAL SPEAKING (10) -->
+    <section id="section-speaking" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="speaking-counter" class="px-3 py-1 rounded-full bg-sand text-stone-700 text-xs font-bold">1 / 10</span>
+          <button type="button" onclick="speakText(currentSpeakingPrompt(), 'en-US')" class="px-3 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">🔊 Listen</button>
+        </div>
+        <h3 id="speaking-question-text" class="font-serif text-lg sm:text-xl font-bold text-stone-900 text-center"></h3>
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="speaking-record-btn" onclick="toggleSpeakingRecording()" class="px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs font-bold">🎙️ Record Answer</button>
+            <button type="button" id="speaking-playback-btn" onclick="playbackSpeakingAudio()" disabled class="px-4 py-2 rounded-xl bg-stone-200 text-stone-400 text-xs font-bold cursor-not-allowed">▶️ Playback</button>
+            <button type="button" onclick="resetSpeakingCurrent()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">↺ Reset</button>
+          </div>
+          <p id="speaking-status-msg" class="text-center text-xs text-stone-500">Voice only: tap Record Answer to speak your response.</p>
+          <audio id="speaking-audio-player" class="hidden w-full" controls></audio>
+          <div class="w-full space-y-1">
+            <label for="speaking-transcript-box" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Voice Transcript (read-only)</label>
+            <textarea id="speaking-transcript-box" rows="3" readonly placeholder="Your spoken answer will appear here automatically..." class="w-full p-3 rounded-2xl border-2 border-amber-200 bg-sand/50 text-sm text-stone-800 cursor-not-allowed focus:outline-none"></textarea>
+          </div>
+          <div class="w-full space-y-1">
+            <label for="speaking-correction-box" class="block text-[11px] font-bold uppercase tracking-wider text-clayDark">Correction (optional)</label>
+            <textarea id="speaking-correction-box" rows="2" oninput="saveSpeakingCorrection(this.value)" placeholder="If you wish to edit or fix your transcript, write your correction here..." class="w-full p-3 rounded-2xl border-2 border-amber-200 bg-white text-sm text-stone-800 focus:outline-none focus:border-sage"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-center gap-2">
+          <button type="button" onclick="prevSpeakingPrompt()" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold">← Prev</button>
+          <button type="button" onclick="nextSpeakingPrompt()" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-bold">Next →</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-stone-200">
+          <span id="speaking-status-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold text-sm">✓ Submitted</span>
+          <button id="speaking-edit-btn" type="button" onclick="enableSpeakingEdit()" class="hidden px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm">✏️ Change Answers</button>
+          <button id="speaking-submit-btn" type="button" onclick="submitSpeaking()" class="px-6 py-3 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold text-sm shadow-md">Submit Speaking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: RESULT & SEND -->
+    <section id="section-summary" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/80 space-y-5">
+        <div class="border-b border-stone-200 pb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">Result &amp; Send</h2>
+          <p class="text-xs sm:text-sm text-stone-500">Save your PDF report, share via WhatsApp, or send results to your teacher's Gmail once configured.</p>
+        </div>
+
+        <div id="summary-locked-banner" class="bg-amber-50 border border-amber-300 rounded-2xl px-4 py-3 text-xs sm:text-sm text-amber-950 font-medium">
+          Complete and submit all <strong>4 Required Exercises</strong> (Comprehension, Type-In Questions, Simple Past Practice, Opinion &amp; Discussion) to unlock <strong>Save PDF</strong> and <strong>Share WhatsApp</strong>.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-paper border border-amber-200 text-xs sm:text-sm">
+          <div>Student: <strong id="report-student-name">Student</strong></div>
+          <div>Date: <strong id="report-date">—</strong></div>
+          <div>Comprehension (15): <strong id="report-quiz-score">0 / 15</strong></div>
+          <div>Simple Past Practice (5): <strong id="report-past-score">0 / 5</strong></div>
+          <div>Irregular Verbs (Optional, 80): <strong id="report-verbs-score">Not submitted</strong></div>
+          <div>Required Total Percent: <strong id="report-total-percent" class="text-clayDark">0%</strong></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="btn-save-pdf" type="button" onclick="savePDFToDevice()" disabled class="flex-1 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold cursor-not-allowed">📄 Save PDF</button>
+          <button id="btn-share-whatsapp" type="button" onclick="shareOnWhatsAppAsPDF()" disabled class="flex-1 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold cursor-not-allowed">💬 Share WhatsApp</button>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 flex items-center justify-start">
+          <button type="button" onclick="goBackToWelcome()" class="text-xs font-semibold text-stone-500 hover:text-stone-800 px-3 py-1.5 rounded-xl hover:bg-stone-100 transition">← Close</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBTLE FOOTER (triggers discreet Gmail test on click) -->
+    <footer class="mt-8 pt-4 pb-6 border-t border-amber-200/70 text-center">
+      <button
+        type="button"
+        onclick="sendTestEmail()"
+        class="text-xs text-stone-400 hover:text-stone-600 transition cursor-pointer select-none focus:outline-none"
+      >
+        English House 101 <span class="font-serif italic">by Ahmad Dahlan (Alan)</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- WORD POPOVER -->
+  <div id="word-popover" class="hidden fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 pointer-events-none">
+    <div class="pointer-events-auto bg-white rounded-3xl shadow-2xl border-2 border-amber-300 p-5 relative max-w-md w-full">
+      <button onclick="closeWordPopover()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-sm">✕</button>
+      <div class="flex items-center gap-3 mb-2">
+        <button onclick="speakText(state.activePopoverWord, 'en-US')" class="w-10 h-10 rounded-2xl bg-clay text-white">🔊</button>
+        <h3 id="popover-word" class="font-serif text-2xl font-bold capitalize"></h3>
+      </div>
+      <p class="text-sm font-bold text-amber-900 bg-amber-50 p-2.5 rounded-xl mb-2" id="popover-indo"></p>
+      <p class="text-sm text-stone-700 bg-teal-50 p-2.5 rounded-xl" id="popover-eng"></p>
+    </div>
+  </div>
+
+  <script>
+    // Paste your Google Apps Script Web App /exec URL here when deploying:
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTq8tFS18b8d39tAk9CmFdzGziWlCOFug5SlJQTlPxSh3-mRDDeHtEt230UAtcw0AC/exec";
+    let scriptUrl = DEFAULT_SCRIPT_URL;
+
+    const STORAGE_KEY = "abbasid_caliphate_golden_age_v1";
+    const STORY_TITLE = "The Abbasid Caliphate: Golden Age of Baghdad";
+
+    const STORY_PARAGRAPHS = [
+      "The Abbasid Caliphate was one of the most important Islamic empires in history. It began in 750 CE after the Abbasids defeated the Umayyad Caliphate. The Abbasids became the new rulers of the Islamic world. Their empire covered large areas of the Middle East, North Africa, and parts of Asia.",
+      "In 762 CE, Caliph Al-Mansur founded a new capital city called Baghdad. It was located near the Tigris River in present-day Iraq. Baghdad quickly became one of the largest and most important cities in the world. Traders, teachers, scientists, and travelers came from different countries to visit the city.",
+      "One of the most famous periods of the Abbasid Caliphate was during the rule of Caliph Harun al-Rashid. He became caliph in 786 CE. During his time, Baghdad became richer and more famous. Trade developed, beautiful buildings were constructed, and the city became a center of culture and education.",
+      "The Abbasid period was also known as a Golden Age of Islamic civilization. Many scholars studied mathematics, medicine, astronomy, geography, and philosophy. They collected books from different civilizations, translated them into Arabic, and studied their ideas. They also developed new knowledge and made important discoveries.",
+      "One famous place in Baghdad was the House of Wisdom, or Bayt al-Hikmah. It was an important center for learning, research, and translation. Scholars from different backgrounds worked together there. One famous mathematician, Al-Khwarizmi, made important contributions to mathematics. His work helped develop algebra, which is still taught in schools today.",
+      "Medicine also developed during this period. Doctors studied the human body, wrote medical books, and improved their knowledge of diseases. Astronomers studied the stars and planets, while geographers made maps of different parts of the world.",
+      "However, the Abbasid Caliphate did not remain powerful forever. Over time, political problems, conflicts, and attacks from outside weakened the empire. In 1258 CE, the Mongols attacked Baghdad and destroyed much of the city. This event marked the end of the Abbasid Caliphate's power in Baghdad.",
+      "Although the empire became weaker, its contributions to science, education, and culture continued to influence the world. Today, people still study the achievements of Abbasid scholars and their important role in human history."
+    ];
+
+    const WORD_DICTIONARY = {
+      "a": { id: "sebuah / seorang", en: "One single thing or person." },
+      "abbasid": { id: "Abbasiyah", en: "Relating to the Abbasid dynasty and caliphate." },
+      "abbasids": { id: "dinasti Abbasiyah", en: "The rulers of the Abbasid Caliphate." },
+      "achievements": { id: "pencapaian / prestasi", en: "Important things accomplished through effort and skill." },
+      "africa": { id: "Afrika", en: "The second-largest continent in the world." },
+      "after": { id: "setelah", en: "Following in time." },
+      "age": { id: "masa / zaman", en: "A particular period in history." },
+      "al-hikmah": { id: "Al-Hikmah (Kebijaksanaan)", en: "Arabic word for wisdom, used in 'Bayt al-Hikmah'." },
+      "al-khwarizmi": { id: "Al-Khwarizmi", en: "Famous Persian mathematician who helped develop algebra." },
+      "al-mansur": { id: "Al-Mansur", en: "The Abbasid caliph who founded Baghdad in 762 CE." },
+      "al-rashid": { id: "Al-Rashid", en: "Refers to Caliph Harun al-Rashid, famous Abbasid ruler." },
+      "algebra": { id: "aljabar", en: "A branch of mathematics using symbols and equations." },
+      "also": { id: "juga", en: "In addition; too." },
+      "although": { id: "meskipun / walaupun", en: "Even though; used to show contrast." },
+      "an": { id: "sebuah / seorang", en: "Used before a vowel sound to mean one." },
+      "and": { id: "dan", en: "Connects words, phrases, or sentences." },
+      "arabic": { id: "bahasa Arab", en: "The main language spoken and written in the Abbasid Caliphate." },
+      "are": { id: "adalah / ada", en: "Present plural form of 'be'." },
+      "areas": { id: "wilayah / area", en: "Regions or parts of a place." },
+      "as": { id: "sebagai", en: "In the role or character of." },
+      "asia": { id: "Asia", en: "The world's largest continent." },
+      "astronomers": { id: "para astronom", en: "Scientists who study stars, planets, and space." },
+      "astronomy": { id: "astronomi", en: "The study of stars, planets, and space." },
+      "attacked": { id: "menyerang (lampau)", en: "Past form of 'attack' — used force against." },
+      "attacks": { id: "serangan", en: "Violent actions against a city or empire." },
+      "backgrounds": { id: "latar belakang", en: "Different families, cultures, or education levels." },
+      "baghdad": { id: "Baghdad", en: "Capital city of the Abbasid Caliphate, in present-day Iraq." },
+      "bayt": { id: "Bayt (Rumah)", en: "Arabic word for 'house'." },
+      "beautiful": { id: "indah / cantik", en: "Very pleasing to look at." },
+      "became": { id: "menjadi (lampau)", en: "Past form of 'become'." },
+      "began": { id: "dimulai / mulai (lampau)", en: "Past form of 'begin'." },
+      "body": { id: "tubuh", en: "The physical structure of a human being." },
+      "books": { id: "buku-buku", en: "Written works bound together for reading and study." },
+      "buildings": { id: "bangunan", en: "Structures with roofs and walls." },
+      "caliph": { id: "khalifah", en: "The political and religious leader of an Islamic empire." },
+      "caliphate": { id: "kekhalifahan", en: "A system of government led by a caliph." },
+      "called": { id: "disebut / bernama", en: "Given the name of." },
+      "came": { id: "datang (lampau)", en: "Past form of 'come'." },
+      "capital": { id: "ibu kota", en: "The main city where a government sits." },
+      "ce": { id: "Masehi (Common Era)", en: "Common Era, the standard calendar notation." },
+      "center": { id: "pusat", en: "A main place for a particular activity." },
+      "cities": { id: "kota-kota", en: "Plural of 'city'." },
+      "city": { id: "kota", en: "A large and important town." },
+      "civilization": { id: "peradaban", en: "A developed human society with culture and knowledge." },
+      "civilizations": { id: "peradaban-peradaban", en: "Plural of 'civilization'." },
+      "collected": { id: "mengumpulkan (lampau)", en: "Gathered together from different places." },
+      "conflicts": { id: "konflik / pertikaian", en: "Serious disagreements or fights." },
+      "constructed": { id: "dibangun (lampau)", en: "Built or put together." },
+      "continued": { id: "terus berlanjut (lampau)", en: "Kept happening over time." },
+      "contributions": { id: "kontribusi / sumbangsih", en: "Things given or done to help progress." },
+      "countries": { id: "negara-negara", en: "Nations with their own governments." },
+      "covered": { id: "mencakup / meliputi", en: "Extended over a large area." },
+      "culture": { id: "budaya", en: "The arts, customs, and ideas of a society." },
+      "day": { id: "hari / masa kini", en: "In 'present-day', means modern times." },
+      "defeated": { id: "mengalahkan (lampau)", en: "Won against in a battle or conflict." },
+      "destroyed": { id: "menghancurkan (lampau)", en: "Damaged so badly it could not be used." },
+      "develop": { id: "mengembangkan", en: "To grow or improve." },
+      "developed": { id: "berkembang / mengembangkan", en: "Past form of 'develop'." },
+      "did": { id: "melakukan (lampau)", en: "Past auxiliary form of 'do'." },
+      "different": { id: "berbeda", en: "Not the same." },
+      "discoveries": { id: "penemuan", en: "New things that people find or learn." },
+      "diseases": { id: "penyakit", en: "Illnesses affecting the body." },
+      "doctors": { id: "para dokter", en: "People trained to treat sick people." },
+      "during": { id: "selama", en: "Throughout a period of time." },
+      "east": { id: "timur", en: "Part of 'Middle East' region." },
+      "education": { id: "pendidikan", en: "Teaching and learning knowledge." },
+      "empire": { id: "kekaisaran", en: "A group of countries or territories ruled by one power." },
+      "empires": { id: "kekaisaran-kekaisaran", en: "Plural of 'empire'." },
+      "end": { id: "akhir", en: "The final point of something." },
+      "event": { id: "peristiwa", en: "Something important that happens." },
+      "famous": { id: "terkenal", en: "Known by many people." },
+      "for": { id: "untuk / bagi", en: "Shows purpose or reason." },
+      "forever": { id: "selamanya", en: "For all future time." },
+      "founded": { id: "mendirikan (lampau)", en: "Started or established something." },
+      "from": { id: "dari", en: "Shows origin or source." },
+      "geographers": { id: "ahli geografi", en: "People who study maps and the Earth's surface." },
+      "geography": { id: "geografi", en: "The study of Earth's lands, features, and maps." },
+      "golden": { id: "keemasan", en: "In 'Golden Age', a period of great success." },
+      "harun": { id: "Harun", en: "First name of Caliph Harun al-Rashid." },
+      "he": { id: "dia (laki-laki)", en: "Refers to a male person." },
+      "helped": { id: "membantu (lampau)", en: "Made something easier or possible." },
+      "his": { id: "miliknya (laki-laki)", en: "Belonging to him." },
+      "history": { id: "sejarah", en: "The study of past events." },
+      "house": { id: "rumah / balai", en: "In 'House of Wisdom', a famous center of learning." },
+      "however": { id: "namun / akan tetapi", en: "Used to introduce a contrasting idea." },
+      "human": { id: "manusia", en: "Relating to people." },
+      "ideas": { id: "ide / gagasan", en: "Thoughts or concepts." },
+      "important": { id: "penting", en: "Of great value or significance." },
+      "improved": { id: "meningkatkan (lampau)", en: "Made better." },
+      "in": { id: "di / pada / dalam", en: "Shows location, year, or state." },
+      "influence": { id: "memengaruhi / pengaruh", en: "The power to affect people or things." },
+      "into": { id: "ke dalam", en: "Shows change of form or language." },
+      "iraq": { id: "Irak", en: "Country in the Middle East where Baghdad is located." },
+      "is": { id: "adalah", en: "Present singular form of 'be'." },
+      "islamic": { id: "Islam", en: "Relating to Islam or Muslim civilization." },
+      "it": { id: "itu / ia", en: "Refers to a thing, city, or empire." },
+      "its": { id: "miliknya", en: "Belonging to it." },
+      "knowledge": { id: "pengetahuan", en: "Information and understanding about something." },
+      "known": { id: "dikenal", en: "Past participle of 'know'." },
+      "large": { id: "besar / luas", en: "Big in size or area." },
+      "largest": { id: "terbesar", en: "Superlative form of 'large'." },
+      "learning": { id: "pembelajaran", en: "Gaining knowledge or skill." },
+      "located": { id: "terletak", en: "Situated in a particular place." },
+      "made": { id: "membuat (lampau)", en: "Past form of 'make'." },
+      "many": { id: "banyak", en: "A large number of." },
+      "maps": { id: "peta", en: "Drawings representing areas of the world." },
+      "marked": { id: "menandai (lampau)", en: "Showed the beginning or end of an event." },
+      "mathematician": { id: "ahli matematika", en: "An expert in mathematics." },
+      "mathematics": { id: "matematika", en: "The science of numbers, shapes, and patterns." },
+      "medical": { id: "medis / kedokteran", en: "Relating to medicine and health." },
+      "medicine": { id: "kedokteran / obat", en: "The science of treating illness and disease." },
+      "middle": { id: "tengah", en: "Part of 'Middle East'." },
+      "mongols": { id: "bangsa Mongol", en: "Army from Central Asia that attacked Baghdad in 1258 CE." },
+      "more": { id: "lebih", en: "A greater degree or amount." },
+      "most": { id: "paling", en: "The highest degree." },
+      "much": { id: "sebagian besar / banyak", en: "A large part of something." },
+      "near": { id: "dekat", en: "Not far away." },
+      "new": { id: "baru", en: "Not existing before." },
+      "north": { id: "utara", en: "Direction; part of 'North Africa'." },
+      "not": { id: "tidak", en: "Makes a verb negative." },
+      "of": { id: "dari / tentang", en: "Shows belonging or connection." },
+      "one": { id: "salah satu / satu", en: "A single item or person." },
+      "or": { id: "atau", en: "Introduces an alternative name or option." },
+      "outside": { id: "luar", en: "From beyond the borders." },
+      "over": { id: "seiring / selama", en: "In 'over time', means gradually." },
+      "parts": { id: "bagian-bagian", en: "Regions or sections." },
+      "people": { id: "orang-orang", en: "Human beings in general." },
+      "period": { id: "periode / masa", en: "A length of time in history." },
+      "periods": { id: "periode-periode", en: "Plural of 'period'." },
+      "philosophy": { id: "filsafat", en: "The study of fundamental ideas and wisdom." },
+      "place": { id: "tempat", en: "A specific location or building." },
+      "planets": { id: "planet-planet", en: "Large bodies orbiting a star." },
+      "political": { id: "politik", en: "Relating to government and leadership." },
+      "power": { id: "kekuasaan / kekuatan", en: "Control or authority over an area." },
+      "powerful": { id: "berkuasa / kuat", en: "Having great strength or authority." },
+      "present": { id: "sekarang / masa kini", en: "In 'present-day', means today." },
+      "problems": { id: "masalah-masalah", en: "Difficulties that need solutions." },
+      "quickly": { id: "dengan cepat", en: "At a fast speed." },
+      "remain": { id: "tetap / bertahan", en: "To stay in the same condition." },
+      "research": { id: "penelitian", en: "Careful study to discover new facts." },
+      "richer": { id: "lebih kaya", en: "Comparative form of 'rich'." },
+      "river": { id: "sungai", en: "A large natural stream of water." },
+      "role": { id: "peran", en: "An important part played in something." },
+      "rule": { id: "kekuasaan / pemerintahan", en: "The period when a leader governs." },
+      "rulers": { id: "para penguasa", en: "People who govern a country or empire." },
+      "scholars": { id: "para cendekiawan", en: "People who study deeply and have great knowledge." },
+      "schools": { id: "sekolah-sekolah", en: "Places where students learn." },
+      "science": { id: "sains / ilmu pengetahuan", en: "The study of the natural world." },
+      "scientists": { id: "para ilmuwan", en: "Experts in science." },
+      "stars": { id: "bintang-bintang", en: "Bright objects in the night sky." },
+      "still": { id: "masih", en: "Continuing even now." },
+      "studied": { id: "mempelajari (lampau)", en: "Past form of 'study'." },
+      "study": { id: "mempelajari / belajar", en: "To learn carefully about a subject." },
+      "taught": { id: "diajarkan (lampau)", en: "Past participle of 'teach'." },
+      "teachers": { id: "para guru", en: "People who educate students." },
+      "the": { id: "itu (kata sandang)", en: "Refers to a specific person, place, or thing." },
+      "their": { id: "milik mereka", en: "Belonging to them." },
+      "them": { id: "mereka (objek)", en: "Refers to books or things previously mentioned." },
+      "there": { id: "di sana", en: "In that place." },
+      "they": { id: "mereka", en: "Refers to scholars or people." },
+      "this": { id: "ini", en: "Refers to something just mentioned." },
+      "tigris": { id: "Tigris", en: "A major river flowing through Baghdad, Iraq." },
+      "time": { id: "waktu / masa", en: "A period of history or years." },
+      "to": { id: "ke / untuk", en: "Shows direction or purpose." },
+      "today": { id: "hari ini / saat ini", en: "In the present time." },
+      "together": { id: "bersama-sama", en: "With each other." },
+      "trade": { id: "perdagangan", en: "Buying and selling goods." },
+      "traders": { id: "para pedagang", en: "People who buy and sell goods." },
+      "translated": { id: "menerjemahkan (lampau)", en: "Changed words from one language into another." },
+      "translation": { id: "penerjemahan", en: "The process of translating text." },
+      "travelers": { id: "para pelancong / musafir", en: "People who journey to other places." },
+      "umayyad": { id: "Umayyah", en: "The earlier Islamic caliphate defeated by the Abbasids in 750 CE." },
+      "visit": { id: "mengunjungi", en: "To go see a place." },
+      "was": { id: "adalah / berada (lampau)", en: "Past singular form of 'be'." },
+      "weaker": { id: "lebih lemah", en: "Comparative form of 'weak'." },
+      "weakened": { id: "melemahkan (lampau)", en: "Made less strong or powerful." },
+      "were": { id: "adalah / berada (lampau jamak)", en: "Past plural form of 'be'." },
+      "which": { id: "yang", en: "Refers to something mentioned just before." },
+      "while": { id: "sementara / sedangkan", en: "At the same time as." },
+      "wisdom": { id: "kebijaksanaan", en: "Deep knowledge and good judgment." },
+      "work": { id: "karya / pekerjaan", en: "Studies or achievements produced by someone." },
+      "worked": { id: "bekerja (lampau)", en: "Past form of 'work'." },
+      "world": { id: "dunia", en: "The Earth and all its countries and people." },
+      "wrote": { id: "menulis (lampau)", en: "Past form of 'write'." }
+    };
+
+    function lookupWordEntry(rawWord) {
+      const base = (rawWord || "").toLowerCase().replace(/^'+|'+$/g, "");
+      if (WORD_DICTIONARY[base]) return WORD_DICTIONARY[base];
+      const candidates = [
+        base.replace(/'s$/, ""),
+        base.replace(/ies$/, "y"),
+        base.replace(/ves$/, "f"),
+        base.replace(/(es|s)$/, ""),
+        base.replace(/ing$/, ""),
+        base.replace(/ed$/, "")
+      ];
+      for (const c of candidates) {
+        if (c && WORD_DICTIONARY[c]) return WORD_DICTIONARY[c];
+      }
+      return { id: "kosakata bacaan", en: "Vocabulary from the Abbasid Caliphate passage." };
+    }
+
+    const FLASHCARDS_DATA = [
+      { word: "Caliphate", pos: "Noun", english: "A system of government led by a caliph.", indonesian: "Kekhalifahan" },
+      { word: "Empire", pos: "Noun", english: "A group of countries or territories ruled by one power.", indonesian: "Kekaisaran" },
+      { word: "Defeat", pos: "Verb", english: "To win against someone in a battle or competition.", indonesian: "Mengalahkan" },
+      { word: "Ruler", pos: "Noun", english: "A person who controls or governs a country.", indonesian: "Penguasa" },
+      { word: "Capital city", pos: "Noun Phrase", english: "The main city of a country or empire.", indonesian: "Ibu kota" },
+      { word: "Founded", pos: "Verb (Past)", english: "Started or established something.", indonesian: "Mendirikan" },
+      { word: "Trader", pos: "Noun", english: "Someone who buys and sells goods.", indonesian: "Pedagang" },
+      { word: "Scholar", pos: "Noun", english: "A person who studies and has great knowledge.", indonesian: "Cendekiawan" },
+      { word: "Develop", pos: "Verb", english: "To grow or improve.", indonesian: "Mengembangkan" },
+      { word: "Construct", pos: "Verb", english: "To build something.", indonesian: "Membangun" },
+      { word: "Civilization", pos: "Noun", english: "A developed human society.", indonesian: "Peradaban" },
+      { word: "Golden Age", pos: "Noun Phrase", english: "A period of great success and development.", indonesian: "Masa keemasan" },
+      { word: "Knowledge", pos: "Noun", english: "Information and understanding about something.", indonesian: "Pengetahuan" },
+      { word: "Discovery", pos: "Noun", english: "Something new that people find or learn.", indonesian: "Penemuan" },
+      { word: "Translation", pos: "Noun", english: "Changing words from one language into another.", indonesian: "Penerjemahan" },
+      { word: "Contribution", pos: "Noun", english: "Something that someone gives or does to help.", indonesian: "Kontribusi" },
+      { word: "Astronomy", pos: "Noun", english: "The study of stars, planets, and space.", indonesian: "Astronomi" },
+      { word: "Political problems", pos: "Noun Phrase", english: "Problems related to government and leadership.", indonesian: "Masalah politik" },
+      { word: "Conflict", pos: "Noun", english: "A serious disagreement or fight.", indonesian: "Konflik" },
+      { word: "Influence", pos: "Noun / Verb", english: "The power to affect people or things.", indonesian: "Pengaruh" }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: "When did the Abbasid Caliphate begin?", options: ["622 CE", "750 CE", "762 CE", "1258 CE"], answer: 1 },
+      { q: "Which caliphate did the Abbasids defeat?", options: ["Ottoman Caliphate", "Fatimid Caliphate", "Umayyad Caliphate", "Rashidun Caliphate"], answer: 2 },
+      { q: "Who founded the city of Baghdad?", options: ["Harun al-Rashid", "Al-Khwarizmi", "Al-Mansur", "Ibn Sina"], answer: 2 },
+      { q: "In which year was Baghdad founded?", options: ["650 CE", "750 CE", "762 CE", "786 CE"], answer: 2 },
+      { q: "Which river was near Baghdad?", options: ["Nile River", "Tigris River", "Amazon River", "Indus River"], answer: 1 },
+      { q: "Who was one of the most famous Abbasid caliphs?", options: ["Harun al-Rashid", "Salahuddin", "Al-Khwarizmi", "Al-Mansur"], answer: 0 },
+      { q: "When did Harun al-Rashid become caliph?", options: ["750 CE", "762 CE", "786 CE", "1258 CE"], answer: 2 },
+      { q: "Why did people from different countries visit Baghdad?", options: ["To escape the cold weather.", "To study, trade, and explore the city.", "To find gold in the mountains.", "To build new armies."], answer: 1 },
+      { q: "What was the Golden Age of Islamic civilization known for?", options: ["The development of science and education.", "The construction of large ships only.", "The expansion of farming only.", "The discovery of new continents."], answer: 0 },
+      { q: "What was the House of Wisdom?", options: ["A royal palace.", "A military school.", "A center for learning and research.", "A large marketplace."], answer: 2 },
+      { q: "What was Al-Khwarizmi famous for?", options: ["Painting and music.", "Mathematics and algebra.", "Building ships.", "Writing stories."], answer: 1 },
+      { q: "What did Abbasid scholars do with books from other civilizations?", options: ["They destroyed them.", "They sold all of them.", "They translated and studied them.", "They sent them to Europe immediately."], answer: 2 },
+      { q: "What did astronomers study?", options: ["Human diseases.", "Stars and planets.", "Languages.", "Buildings."], answer: 1 },
+      { q: "What weakened the Abbasid Caliphate over time?", options: ["Political problems, conflicts, and outside attacks.", "A lack of rivers.", "A shortage of teachers.", "Too much international trade."], answer: 0 },
+      { q: "What happened to Baghdad in 1258 CE?", options: ["It became the capital of the Ottoman Empire.", "The Mongols attacked and destroyed much of the city.", "Harun al-Rashid became caliph.", "The House of Wisdom was founded."], answer: 1 }
+    ];
+
+    const TYPEIN_QUESTIONS = [
+      "What was the Abbasid Caliphate, and when did it begin?",
+      "Which regions were part of the Abbasid Empire?",
+      "Who was Al-Mansur, and what important city did he establish?",
+      "Why did Baghdad become an important city during the Abbasid period?",
+      "What happened to trade, buildings, and education during the rule of Harun al-Rashid?",
+      "What subjects did scholars study during the Golden Age of Islamic civilization?",
+      "What was the main purpose of the House of Wisdom?",
+      "How did Al-Khwarizmi contribute to the development of mathematics?",
+      "What were some important achievements in medicine and astronomy during the Abbasid period?",
+      "What caused the Abbasid Caliphate to become weaker, and what happened in Baghdad in 1258 CE?"
+    ];
+
+    const PAST_PRACTICE_ITEMS = [
+      { before: "The Abbasid Caliphate", verb: "begin", after: "in 750 CE.", answer: "began" },
+      { before: "Al-Mansur", verb: "found", after: "the city of Baghdad in 762 CE.", answer: "founded" },
+      { before: "Harun al-Rashid", verb: "become", after: "caliph in 786 CE.", answer: "became" },
+      { before: "Scholars", verb: "translate", after: "books from different civilizations into Arabic.", answer: "translated" },
+      { before: "The Mongols", verb: "attack", after: "Baghdad in 1258 CE.", answer: "attacked" }
+    ];
+
+    const OPINION_QUESTIONS = [
+      "Why do you think education and knowledge are important for the development of a civilization?",
+      "If you could visit Baghdad during the Abbasid Golden Age, what would you like to see or experience?",
+      "Which subject would you choose to study at the House of Wisdom: mathematics, medicine, astronomy, or geography? Why?",
+      "Do you think modern societies can learn something from the Abbasid Golden Age? Explain your answer.",
+      "In your opinion, what is more important for a successful civilization: strong leadership, education, science, or economic development? Why?"
+    ];
+
+    const VERBS_40 = [
+      { v1: "Be", v2: ["was/were", "was", "were"], v3: ["been"] },
+      { v1: "Become", v2: ["became"], v3: ["become"] },
+      { v1: "Begin", v2: ["began"], v3: ["begun"] },
+      { v1: "Bring", v2: ["brought"], v3: ["brought"] },
+      { v1: "Build", v2: ["built"], v3: ["built"] },
+      { v1: "Come", v2: ["came"], v3: ["come"] },
+      { v1: "Do", v2: ["did"], v3: ["done"] },
+      { v1: "Find", v2: ["found"], v3: ["found"] },
+      { v1: "Get", v2: ["got"], v3: ["got", "gotten"] },
+      { v1: "Give", v2: ["gave"], v3: ["given"] },
+      { v1: "Go", v2: ["went"], v3: ["gone"] },
+      { v1: "Have", v2: ["had"], v3: ["had"] },
+      { v1: "Know", v2: ["knew"], v3: ["known"] },
+      { v1: "Lose", v2: ["lost"], v3: ["lost"] },
+      { v1: "Make", v2: ["made"], v3: ["made"] },
+      { v1: "Meet", v2: ["met"], v3: ["met"] },
+      { v1: "Take", v2: ["took"], v3: ["taken"] },
+      { v1: "Tell", v2: ["told"], v3: ["told"] },
+      { v1: "Think", v2: ["thought"], v3: ["thought"] },
+      { v1: "Write", v2: ["wrote"], v3: ["written"] },
+      { v1: "Break", v2: ["broke"], v3: ["broken"] },
+      { v1: "Buy", v2: ["bought"], v3: ["bought"] },
+      { v1: "Choose", v2: ["chose"], v3: ["chosen"] },
+      { v1: "Cut", v2: ["cut"], v3: ["cut"] },
+      { v1: "Drink", v2: ["drank"], v3: ["drunk"] },
+      { v1: "Drive", v2: ["drove"], v3: ["driven"] },
+      { v1: "Eat", v2: ["ate"], v3: ["eaten"] },
+      { v1: "Fall", v2: ["fell"], v3: ["fallen"] },
+      { v1: "Feel", v2: ["felt"], v3: ["felt"] },
+      { v1: "Forget", v2: ["forgot"], v3: ["forgotten"] },
+      { v1: "Grow", v2: ["grew"], v3: ["grown"] },
+      { v1: "Hear", v2: ["heard"], v3: ["heard"] },
+      { v1: "Keep", v2: ["kept"], v3: ["kept"] },
+      { v1: "Leave", v2: ["left"], v3: ["left"] },
+      { v1: "Pay", v2: ["paid"], v3: ["paid"] },
+      { v1: "Put", v2: ["put"], v3: ["put"] },
+      { v1: "Read", v2: ["read"], v3: ["read"] },
+      { v1: "Run", v2: ["ran"], v3: ["run"] },
+      { v1: "See", v2: ["saw"], v3: ["seen"] },
+      { v1: "Speak", v2: ["spoke"], v3: ["spoken"] }
+    ];
+
+    const VERBS_BANK_WORDS = Array.from(new Set(VERBS_40.flatMap(v => [v.v2[0], v.v3[0]]))).sort(() => Math.random() - 0.5);
+
+    const SPEAKING_PROMPTS = [
+      ...OPINION_QUESTIONS,
+      "Why was the Tigris River important for the city of Baghdad?",
+      "What made Harun al-Rashid's rule a famous period?",
+      "How did scholars at the House of Wisdom help preserve ancient knowledge?",
+      "Why is Al-Khwarizmi still remembered in schools today?",
+      "What event ended the Abbasid Caliphate's power in Baghdad in 1258 CE?"
+    ];
+
+    const state = {
+      studentName: "",
+      currentTab: "story",
+      activePopoverWord: "",
+      fcIndex: 0,
+      fcFlipped: false,
+      fcShowIndo: false,
+      quizAnswers: Array(15).fill(null),
+      quizSubmitted: false,
+      quizScore: 0,
+      typeInAnswers: Array(10).fill(""),
+      typeInSubmitted: false,
+      pastAnswers: Array(5).fill(""),
+      pastSubmitted: false,
+      pastScore: 0,
+      opinionAnswers: Array(5).fill(""),
+      opinionSubmitted: false,
+      verbAnswers: VERBS_40.map(() => ({ v2: "", v3: "" })),
+      verbsSubmitted: false,
+      verbsScore: 0,
+      verbsBankOpen: false,
+      activeVerbIndex: 0,
+      activeVerbField: "v2",
+      writingText: "",
+      writingWordCount: 0,
+      writingSubmitted: false,
+      speakingIndex: 0,
+      speakingAnswers: Array(10).fill(""),
+      speakingCorrections: Array(10).fill(""),
+      speakingAudioUrls: {},
+      speakingSubmitted: false,
+      speakingRecording: false,
+      mediaRecorder: null,
+      mediaChunks: [],
+      speechRecognizer: null
+    };
+
+    function restoreSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          Object.assign(state, data);
+          if (data.scriptUrl) scriptUrl = data.scriptUrl;
+        }
+      } catch (e) {}
+      if (!Array.isArray(state.verbAnswers) || state.verbAnswers.length !== VERBS_40.length) {
+        state.verbAnswers = VERBS_40.map(() => ({ v2: "", v3: "" }));
+      }
+      state.speakingAudioUrls = {};
+      state.speakingRecording = false;
+      state.mediaRecorder = null;
+      state.mediaChunks = [];
+      state.speechRecognizer = null;
+    }
+
+    function saveSession() {
+      try {
+        const { mediaRecorder, speechRecognizer, ...persistable } = state;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...persistable, scriptUrl }));
+      } catch (e) {}
+    }
+
+    window.onload = function () {
+      restoreSession();
+      const svg = document.getElementById("default-watercolor-svg");
+      const wrap = document.getElementById("cover-svg-wrapper");
+      if (svg && wrap) {
+        const c = svg.cloneNode(true);
+        c.removeAttribute("id");
+        wrap.appendChild(c);
+      }
+
+      renderStory();
+      renderFlashcard();
+      mountFlashcardPanel("story");
+      renderQuiz();
+      renderTypeIn();
+      renderPastPractice();
+      renderOpinion();
+      renderVerbs();
+      renderSpeaking();
+
+      if (state.writingText) {
+        document.getElementById("writing-textarea").value = state.writingText;
+        handleWritingInput(state.writingText);
+      }
+
+      if (state.studentName) {
+        syncStudentName(state.studentName);
+        document.getElementById("cover-screen").classList.add("hidden");
+        document.getElementById("main-app-container").classList.remove("hidden");
+        switchTab(state.currentTab || "story");
+      }
+      updateProgress();
+    };
+
+    function showToast(msg, type = "info") {
+      const c = document.getElementById("toast-container");
+      const d = document.createElement("div");
+      const cls = type === "error" ? "bg-rose-800 text-white" : type === "success" ? "bg-emerald-800 text-white" : "bg-stone-900 text-white";
+      d.className = "pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold " + cls;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => d.remove(), 3000);
+    }
+
+    function toggleHowTo(key) {
+      const el = document.getElementById("howto-" + key);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function syncStudentName(val) {
+      state.studentName = val.trim();
+      ["cover-student-name", "student-name-input"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
+      const r = document.getElementById("report-student-name");
+      if (r) r.textContent = state.studentName || "Student";
+      saveSession();
+    }
+
+    function handleStartLearning(e) {
+      e.preventDefault();
+      if (!state.studentName) return showToast("Please enter your full name.", "error");
+      document.getElementById("cover-screen").classList.add("hidden");
+      document.getElementById("main-app-container").classList.remove("hidden");
+      saveSession();
+      switchTab("story");
+    }
+
+    function goBackToWelcome() {
+      document.getElementById("main-app-container").classList.add("hidden");
+      document.getElementById("cover-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleHamburgerMenu(forceClose) {
+      const panel = document.getElementById("hamburger-menu-panel");
+      const open = forceClose ? false : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      document.getElementById("hamburger-icon").textContent = open ? "✕" : "☰";
+    }
+
+    function selectMenuTab(tab) {
+      toggleHamburgerMenu(true);
+      switchTab(tab);
+    }
+
+    const LABELS = {
+      story: "📖 Read & Tap",
+      flashcards: "🗂️ Flashcards (20)",
+      grammar: "📚 Grammar Notes",
+      quiz: "❓ Comprehension (15)",
+      typein: "⌨️ Type-In Questions (10)",
+      pastpractice: "⏳ Simple Past Practice (5)",
+      opinion: "💭 Opinion & Discussion (5)",
+      verbs: "✍️ Irregular Verbs (40)",
+      writing: "📝 Writing (80+ words)",
+      speaking: "🎙️ Speaking (10)",
+      summary: "🏆 Result & Send"
+    };
+
+    function switchTab(tab) {
+      state.currentTab = tab;
+      saveSession();
+      if (tab === "story") mountFlashcardPanel("story");
+      if (tab === "flashcards") mountFlashcardPanel("flashcards");
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+      const sec = document.getElementById("section-" + tab);
+      if (sec) sec.classList.remove("hidden");
+      document.getElementById("nav-active-label").textContent = LABELS[tab] || tab;
+      document.querySelectorAll(".menu-tab-btn").forEach(btn => {
+        btn.classList.remove("bg-clay", "text-white");
+        btn.classList.add("text-stone-700", "hover:bg-amber-50");
+      });
+      const activeBtn = document.getElementById("tab-btn-" + tab);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-stone-700", "hover:bg-amber-50");
+        activeBtn.classList.add("bg-clay", "text-white");
+      }
+      if (tab === "summary") updateSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function speakText(text, lang) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const targetLang = lang || "en-US";
+      u.lang = targetLang;
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (voices.length && targetLang.startsWith("en")) {
+        const aeVoice =
+          voices.find(v => /^en[-_]US$/i.test(v.lang)) ||
+          voices.find(v => /en[-_]US/i.test(v.lang)) ||
+          voices.find(v => /US English|American/i.test(v.name));
+        if (aeVoice) u.voice = aeVoice;
+      }
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderStory() {
+      const el = document.getElementById("story-container");
+      el.innerHTML = '<div class="flex items-center justify-between border-b border-amber-200 pb-3"><h2 class="font-serif text-2xl font-bold">' + STORY_TITLE + '</h2><button type="button" onclick="toggleHowTo(\'story\')" class="font-sans text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900">❓ How to</button></div>';
+      STORY_PARAGRAPHS.forEach(para => {
+        const p = document.createElement("p");
+        p.className = "text-justify";
+        para.split(/(\s+)/).forEach(tok => {
+          if (/^\s+$/.test(tok)) return p.appendChild(document.createTextNode(tok));
+          const m = tok.match(/^([“"'(]*)([A-Za-z0-9'-]+?)([.,!?;:”"')]*)$/);
+          if (!m) return p.appendChild(document.createTextNode(tok));
+          if (m[1]) p.appendChild(document.createTextNode(m[1]));
+          const s = document.createElement("span");
+          s.textContent = m[2];
+          s.className = "story-word";
+          s.onclick = () => {
+            document.querySelectorAll(".story-word").forEach(x => x.classList.remove("active-word"));
+            s.classList.add("active-word");
+            const d = lookupWordEntry(m[2]);
+            state.activePopoverWord = m[2];
+            document.getElementById("popover-word").textContent = m[2];
+            document.getElementById("popover-indo").textContent = "🇮🇩 " + d.id;
+            document.getElementById("popover-eng").textContent = "🇬🇧 " + d.en;
+            document.getElementById("word-popover").classList.remove("hidden");
+            speakText(m[2], "en-US");
+          };
+          p.appendChild(s);
+          if (m[3]) p.appendChild(document.createTextNode(m[3]));
+        });
+        el.appendChild(p);
+      });
+    }
+    function closeWordPopover() { document.getElementById("word-popover").classList.add("hidden"); }
+
+    function currentFlashcard() { return FLASHCARDS_DATA[state.fcIndex]; }
+    function mountFlashcardPanel(target) {
+      const panel = document.getElementById("fc-panel-wrapper");
+      const slot = document.getElementById("story-flashcard-slot");
+      const bar = document.getElementById("fc-continue-bar");
+      const sec = document.getElementById("section-flashcards");
+      if (target === "story" && panel.parentElement !== slot) slot.appendChild(panel);
+      if (target === "flashcards" && panel.parentElement !== sec) sec.insertBefore(panel, bar);
+    }
+    function renderFlashcard() {
+      const c = currentFlashcard();
+      document.getElementById("fc-counter").textContent = (state.fcIndex + 1) + " / 20";
+      document.getElementById("fc-pos").textContent = c.pos;
+      document.getElementById("fc-word").textContent = c.word;
+      document.getElementById("fc-english").textContent = c.english;
+      document.getElementById("fc-indonesian").textContent = c.indonesian;
+      document.getElementById("fc-indo-box").classList.toggle("hidden", !state.fcShowIndo);
+      document.getElementById("fc-indo-toggle-label").textContent = state.fcShowIndo ? "Hide Bahasa Indonesia" : "Show Bahasa Indonesia";
+      document.getElementById("fc-inner").classList.toggle("is-flipped", state.fcFlipped);
+    }
+    function flipFlashcard() { state.fcFlipped = !state.fcFlipped; renderFlashcard(); }
+    function toggleFlashcardIndo() { state.fcShowIndo = !state.fcShowIndo; renderFlashcard(); }
+    function nextFlashcard() { state.fcIndex = (state.fcIndex + 1) % 20; state.fcFlipped = false; renderFlashcard(); }
+    function prevFlashcard() { state.fcIndex = (state.fcIndex - 1 + 20) % 20; state.fcFlipped = false; renderFlashcard(); }
+    function shuffleFlashcards() { FLASHCARDS_DATA.sort(() => Math.random() - 0.5); state.fcIndex = 0; state.fcFlipped = false; renderFlashcard(); }
+
+    /* QUIZ (15 MCQs) */
+    function renderQuiz() {
+      const list = document.getElementById("quiz-questions-list");
+      list.innerHTML = "";
+      QUIZ_QUESTIONS.forEach((item, qi) => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2";
+        card.innerHTML = '<p class="font-semibold text-sm sm:text-base">' + (qi + 1) + '. ' + item.q + '</p>';
+        const g = document.createElement("div");
+        g.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        item.options.forEach((opt, oi) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.disabled = state.quizSubmitted;
+          let cls = "text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ";
+          if (!state.quizSubmitted) cls += state.quizAnswers[qi] === oi ? "bg-amber-100 border-clay font-bold" : "bg-white border-stone-200";
+          else cls += oi === item.answer ? "bg-emerald-100 border-emerald-500 font-bold" : state.quizAnswers[qi] === oi ? "bg-rose-100 border-rose-500" : "bg-white/60 border-stone-200 text-stone-400";
+          b.className = cls;
+          b.textContent = String.fromCharCode(65 + oi) + ". " + opt;
+          b.onclick = () => { state.quizAnswers[qi] = oi; saveSession(); renderQuiz(); };
+          g.appendChild(b);
+        });
+        card.appendChild(g);
+        list.appendChild(card);
+      });
+    }
+    function submitQuiz() {
+      if (state.quizAnswers.includes(null)) return showToast("Answer all 15 questions first.", "error");
+      state.quizScore = QUIZ_QUESTIONS.reduce((s, q, i) => s + (state.quizAnswers[i] === q.answer ? 1 : 0), 0);
+      state.quizSubmitted = true;
+      document.getElementById("quiz-score-banner").textContent = "Score: " + state.quizScore + " / 15";
+      document.getElementById("quiz-score-banner").classList.remove("hidden");
+      document.getElementById("quiz-submit-btn").classList.add("hidden");
+      document.getElementById("quiz-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-quiz").classList.remove("hidden");
+      saveSession();
+      renderQuiz();
+      updateProgress();
+      showToast("Comprehension Quiz submitted!", "success");
+    }
+    function enableQuizEdit() {
+      state.quizSubmitted = false;
+      document.getElementById("quiz-score-banner").classList.add("hidden");
+      document.getElementById("quiz-submit-btn").classList.remove("hidden");
+      document.getElementById("quiz-edit-btn").classList.add("hidden");
+      saveSession();
+      renderQuiz();
+    }
+    function resetQuiz() {
+      state.quizAnswers = Array(15).fill(null);
+      state.quizSubmitted = false;
+      state.quizScore = 0;
+      document.getElementById("quiz-score-banner").classList.add("hidden");
+      document.getElementById("quiz-submit-btn").classList.remove("hidden");
+      document.getElementById("quiz-edit-btn").classList.add("hidden");
+      document.getElementById("badge-quiz").classList.add("hidden");
+      saveSession();
+      renderQuiz();
+      updateProgress();
+      showToast("Comprehension Quiz reset.", "info");
+    }
+
+    /* TYPE-IN QUESTIONS (10) */
+    function renderTypeIn() {
+      const list = document.getElementById("typein-questions-list");
+      list.innerHTML = "";
+      TYPEIN_QUESTIONS.forEach((q, i) => {
+        const d = document.createElement("div");
+        d.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2";
+        d.innerHTML = '<label class="block text-sm font-semibold">' + (i + 1) + '. ' + q + '</label>';
+        const t = document.createElement("textarea");
+        t.rows = 2;
+        t.disabled = state.typeInSubmitted;
+        t.value = state.typeInAnswers[i] || "";
+        t.placeholder = "Write a complete sentence...";
+        t.className = "w-full p-2.5 rounded-xl border border-amber-200 bg-white text-sm";
+        t.oninput = e => { state.typeInAnswers[i] = e.target.value; saveSession(); };
+        d.appendChild(t);
+        list.appendChild(d);
+      });
+    }
+    function submitTypeIn() {
+      if (state.typeInAnswers.some(a => !a.trim())) return showToast("Answer all 10 type-in questions.", "error");
+      state.typeInSubmitted = true;
+      document.getElementById("typein-status-banner").classList.remove("hidden");
+      document.getElementById("typein-submit-btn").classList.add("hidden");
+      document.getElementById("typein-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-typein").classList.remove("hidden");
+      saveSession();
+      renderTypeIn();
+      updateProgress();
+      showToast("Type-In Questions submitted!", "success");
+    }
+    function enableTypeInEdit() {
+      state.typeInSubmitted = false;
+      document.getElementById("typein-status-banner").classList.add("hidden");
+      document.getElementById("typein-submit-btn").classList.remove("hidden");
+      document.getElementById("typein-edit-btn").classList.add("hidden");
+      saveSession();
+      renderTypeIn();
+    }
+    function resetTypeIn() {
+      state.typeInAnswers = Array(10).fill("");
+      state.typeInSubmitted = false;
+      document.getElementById("typein-status-banner").classList.add("hidden");
+      document.getElementById("typein-submit-btn").classList.remove("hidden");
+      document.getElementById("typein-edit-btn").classList.add("hidden");
+      document.getElementById("badge-typein").classList.add("hidden");
+      saveSession();
+      renderTypeIn();
+      updateProgress();
+      showToast("Type-In Questions reset.", "info");
+    }
+
+    /* SIMPLE PAST PRACTICE (5) */
+    function renderPastPractice() {
+      const list = document.getElementById("pastpractice-questions-list");
+      list.innerHTML = "";
+      PAST_PRACTICE_ITEMS.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 text-sm sm:text-base flex flex-wrap items-center gap-2";
+        const val = state.pastAnswers[i] || "";
+        const ok = state.pastSubmitted && val.trim().toLowerCase() === item.answer;
+        const inpCls = !state.pastSubmitted
+          ? "w-32 px-2.5 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-center text-sm focus:outline-none focus:border-clay"
+          : ok
+            ? "w-32 px-2.5 py-1 rounded-lg border-2 border-emerald-500 bg-emerald-100 font-bold text-center text-sm text-emerald-950"
+            : "w-32 px-2.5 py-1 rounded-lg border-2 border-rose-500 bg-rose-100 font-bold text-center text-sm text-rose-950";
+
+        card.innerHTML =
+          '<span class="font-bold text-stone-400">' + (i + 1) + '.</span>' +
+          '<span>' + item.before + '</span>' +
+          '<input type="text" data-past-idx="' + i + '" ' + (state.pastSubmitted ? 'disabled' : '') + ' value="' + val.replace(/"/g, '&quot;') + '" placeholder="' + item.verb + '" class="' + inpCls + '" />' +
+          '<span class="text-xs font-semibold text-clayDark">(' + item.verb + ')</span>' +
+          '<span>' + item.after + '</span>' +
+          (state.pastSubmitted && !ok ? '<span class="ml-auto text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg">Correct: ' + item.answer + '</span>' : '');
+        const inp = card.querySelector("input");
+        inp.oninput = e => { state.pastAnswers[i] = e.target.value; saveSession(); };
+        list.appendChild(card);
+      });
+    }
+    function submitPastPractice() {
+      if (state.pastAnswers.some(a => !a.trim())) return showToast("Fill in all 5 blanks first.", "error");
+      state.pastScore = PAST_PRACTICE_ITEMS.reduce((s, item, i) => s + (state.pastAnswers[i].trim().toLowerCase() === item.answer ? 1 : 0), 0);
+      state.pastSubmitted = true;
+      document.getElementById("pastpractice-score-banner").textContent = "Score: " + state.pastScore + " / 5";
+      document.getElementById("pastpractice-score-banner").classList.remove("hidden");
+      document.getElementById("pastpractice-submit-btn").classList.add("hidden");
+      document.getElementById("pastpractice-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-pastpractice").classList.remove("hidden");
+      saveSession();
+      renderPastPractice();
+      updateProgress();
+      showToast("Simple Past Practice submitted!", "success");
+    }
+    function enablePastPracticeEdit() {
+      state.pastSubmitted = false;
+      document.getElementById("pastpractice-score-banner").classList.add("hidden");
+      document.getElementById("pastpractice-submit-btn").classList.remove("hidden");
+      document.getElementById("pastpractice-edit-btn").classList.add("hidden");
+      saveSession();
+      renderPastPractice();
+    }
+    function resetPastPractice() {
+      state.pastAnswers = Array(5).fill("");
+      state.pastSubmitted = false;
+      state.pastScore = 0;
+      document.getElementById("pastpractice-score-banner").classList.add("hidden");
+      document.getElementById("pastpractice-submit-btn").classList.remove("hidden");
+      document.getElementById("pastpractice-edit-btn").classList.add("hidden");
+      document.getElementById("badge-pastpractice").classList.add("hidden");
+      saveSession();
+      renderPastPractice();
+      updateProgress();
+      showToast("Simple Past Practice reset.", "info");
+    }
+
+    /* OPINION & DISCUSSION (5) */
+    function renderOpinion() {
+      const list = document.getElementById("opinion-questions-list");
+      list.innerHTML = "";
+      OPINION_QUESTIONS.forEach((q, i) => {
+        const d = document.createElement("div");
+        d.className = "p-4 rounded-2xl border border-stone-200 bg-paper/60 space-y-2";
+        d.innerHTML = '<label class="block text-sm font-semibold">' + (i + 1) + '. ' + q + '</label>';
+        const t = document.createElement("textarea");
+        t.rows = 2;
+        t.disabled = state.opinionSubmitted;
+        t.value = state.opinionAnswers[i] || "";
+        t.placeholder = "Share your opinion and explain your reasons...";
+        t.className = "w-full p-2.5 rounded-xl border border-amber-200 bg-white text-sm";
+        t.oninput = e => { state.opinionAnswers[i] = e.target.value; saveSession(); };
+        d.appendChild(t);
+        list.appendChild(d);
+      });
+    }
+    function submitOpinion() {
+      if (state.opinionAnswers.some(a => !a.trim())) return showToast("Answer all 5 opinion questions.", "error");
+      state.opinionSubmitted = true;
+      document.getElementById("opinion-status-banner").classList.remove("hidden");
+      document.getElementById("opinion-submit-btn").classList.add("hidden");
+      document.getElementById("opinion-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-opinion").classList.remove("hidden");
+      saveSession();
+      renderOpinion();
+      updateProgress();
+      showToast("Opinion & Discussion submitted!", "success");
+    }
+    function enableOpinionEdit() {
+      state.opinionSubmitted = false;
+      document.getElementById("opinion-status-banner").classList.add("hidden");
+      document.getElementById("opinion-submit-btn").classList.remove("hidden");
+      document.getElementById("opinion-edit-btn").classList.add("hidden");
+      saveSession();
+      renderOpinion();
+    }
+    function resetOpinion() {
+      state.opinionAnswers = Array(5).fill("");
+      state.opinionSubmitted = false;
+      document.getElementById("opinion-status-banner").classList.add("hidden");
+      document.getElementById("opinion-submit-btn").classList.remove("hidden");
+      document.getElementById("opinion-edit-btn").classList.add("hidden");
+      document.getElementById("badge-opinion").classList.add("hidden");
+      saveSession();
+      renderOpinion();
+      updateProgress();
+      showToast("Opinion & Discussion reset.", "info");
+    }
+
+    /* OPTIONAL IRREGULAR VERBS (40) */
+    function renderVerbs() {
+      const bankPanel = document.getElementById("verbs-bank-panel");
+      const bankLabel = document.getElementById("verbs-bank-toggle-label");
+      const indicator = document.getElementById("verbs-active-indicator");
+      const bankEl = document.getElementById("verbs-word-bank");
+      if (bankPanel) bankPanel.classList.toggle("hidden", !state.verbsBankOpen);
+      if (bankLabel) bankLabel.textContent = state.verbsBankOpen ? "Hide Word Bank" : "Show Word Bank";
+      if (indicator) {
+        indicator.classList.toggle("hidden", !state.verbsBankOpen || state.verbsSubmitted);
+        indicator.textContent = "Active: #" + (state.activeVerbIndex + 1) + " " + VERBS_40[state.activeVerbIndex].v1 + " (" + state.activeVerbField.toUpperCase() + ")";
+      }
+      if (bankEl) {
+        bankEl.innerHTML = "";
+        VERBS_BANK_WORDS.forEach(word => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = state.verbsSubmitted;
+          btn.textContent = word;
+          btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold border transition bg-white hover:bg-teal-100 text-stone-800 border-sage/40 active:scale-95";
+          btn.onclick = () => insertVerbFromBank(word);
+          bankEl.appendChild(btn);
+        });
+      }
+
+      const list = document.getElementById("verbs-questions-list");
+      list.innerHTML = "";
+      VERBS_40.forEach((v, i) => {
+        const card = document.createElement("div");
+        const isRowActive = !state.verbsSubmitted && state.verbsBankOpen && state.activeVerbIndex === i;
+        card.className = "p-3.5 rounded-2xl border flex items-center justify-between gap-2 transition " + (isRowActive ? "border-sage bg-teal-50/40" : "border-stone-200 bg-paper/60");
+        card.innerHTML = '<span class="font-serif font-bold text-sm">' + (i + 1) + '. ' + v.v1 + '</span>';
+        const box = document.createElement("div");
+        box.className = "flex gap-1.5";
+        const i2 = document.createElement("input");
+        i2.placeholder = "V2";
+        i2.disabled = state.verbsSubmitted;
+        i2.value = state.verbAnswers[i].v2;
+        const isV2Active = isRowActive && state.activeVerbField === "v2";
+        i2.className = "w-24 px-2 py-1 rounded-lg border text-xs font-bold text-center focus:outline-none " + (isV2Active ? "border-sage ring-2 ring-sage/30 bg-white" : "border-stone-300 bg-white");
+        i2.onfocus = () => { state.activeVerbIndex = i; state.activeVerbField = "v2"; updateActiveVerbIndicator(); };
+        i2.oninput = e => { state.verbAnswers[i].v2 = e.target.value; saveSession(); };
+        const i3 = document.createElement("input");
+        i3.placeholder = "V3";
+        i3.disabled = state.verbsSubmitted;
+        i3.value = state.verbAnswers[i].v3;
+        const isV3Active = isRowActive && state.activeVerbField === "v3";
+        i3.className = "w-24 px-2 py-1 rounded-lg border text-xs font-bold text-center focus:outline-none " + (isV3Active ? "border-sage ring-2 ring-sage/30 bg-white" : "border-stone-300 bg-white");
+        i3.onfocus = () => { state.activeVerbIndex = i; state.activeVerbField = "v3"; updateActiveVerbIndicator(); };
+        i3.oninput = e => { state.verbAnswers[i].v3 = e.target.value; saveSession(); };
+        if (state.verbsSubmitted) {
+          const ok2 = v.v2.includes(state.verbAnswers[i].v2.trim().toLowerCase());
+          const ok3 = v.v3.includes(state.verbAnswers[i].v3.trim().toLowerCase());
+          i2.className += ok2 ? " bg-emerald-100 border-emerald-500" : " bg-rose-100 border-rose-500";
+          i3.className += ok3 ? " bg-emerald-100 border-emerald-500" : " bg-rose-100 border-rose-500";
+        }
+        box.append(i2, i3);
+        card.appendChild(box);
+        list.appendChild(card);
+      });
+    }
+    function toggleVerbsBank() { state.verbsBankOpen = !state.verbsBankOpen; renderVerbs(); }
+    function shuffleVerbsBank() { VERBS_BANK_WORDS.sort(() => Math.random() - 0.5); renderVerbs(); }
+    function updateActiveVerbIndicator() {
+      const indicator = document.getElementById("verbs-active-indicator");
+      if (indicator && state.verbsBankOpen && !state.verbsSubmitted) {
+        indicator.textContent = "Active: #" + (state.activeVerbIndex + 1) + " " + VERBS_40[state.activeVerbIndex].v1 + " (" + state.activeVerbField.toUpperCase() + ")";
+      }
+    }
+    function insertVerbFromBank(word) {
+      if (state.verbsSubmitted) return;
+      state.verbAnswers[state.activeVerbIndex][state.activeVerbField] = word;
+      if (state.activeVerbField === "v2") {
+        state.activeVerbField = "v3";
+      } else {
+        const nextIdx = state.verbAnswers.findIndex((a, idx) => idx > state.activeVerbIndex && (!a.v2.trim() || !a.v3.trim()));
+        const fallbackIdx = nextIdx !== -1 ? nextIdx : state.verbAnswers.findIndex(a => !a.v2.trim() || !a.v3.trim());
+        if (fallbackIdx !== -1) {
+          state.activeVerbIndex = fallbackIdx;
+          state.activeVerbField = !state.verbAnswers[fallbackIdx].v2.trim() ? "v2" : "v3";
+        }
+      }
+      saveSession();
+      renderVerbs();
+    }
+    function submitVerbs() {
+      let sc = 0;
+      VERBS_40.forEach((v, i) => {
+        if (v.v2.includes(state.verbAnswers[i].v2.trim().toLowerCase())) sc++;
+        if (v.v3.includes(state.verbAnswers[i].v3.trim().toLowerCase())) sc++;
+      });
+      state.verbsScore = sc;
+      state.verbsSubmitted = true;
+      document.getElementById("verbs-score-banner").textContent = "Score: " + sc + " / 80";
+      document.getElementById("verbs-score-banner").classList.remove("hidden");
+      document.getElementById("verbs-submit-btn").classList.add("hidden");
+      document.getElementById("verbs-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-verbs").classList.remove("hidden");
+      saveSession();
+      renderVerbs();
+      updateProgress();
+      showToast("Irregular Verbs (40) submitted!", "success");
+    }
+    function enableVerbsEdit() {
+      state.verbsSubmitted = false;
+      document.getElementById("verbs-score-banner").classList.add("hidden");
+      document.getElementById("verbs-submit-btn").classList.remove("hidden");
+      document.getElementById("verbs-edit-btn").classList.add("hidden");
+      saveSession();
+      renderVerbs();
+    }
+    function resetVerbs() {
+      state.verbAnswers = VERBS_40.map(() => ({ v2: "", v3: "" }));
+      state.verbsSubmitted = false;
+      state.verbsScore = 0;
+      state.activeVerbIndex = 0;
+      state.activeVerbField = "v2";
+      document.getElementById("verbs-score-banner").classList.add("hidden");
+      document.getElementById("verbs-submit-btn").classList.remove("hidden");
+      document.getElementById("verbs-edit-btn").classList.add("hidden");
+      document.getElementById("badge-verbs").classList.add("hidden");
+      saveSession();
+      renderVerbs();
+      updateProgress();
+      showToast("Irregular Verbs reset.", "info");
+    }
+
+    /* OPTIONAL WRITING (80+) */
+    function handleWritingInput(v) {
+      state.writingText = v;
+      const wc = v.trim() ? v.trim().split(/\s+/).length : 0;
+      state.writingWordCount = wc;
+      saveSession();
+      document.getElementById("writing-word-count-badge").textContent = wc + " / 80 words";
+      const btn = document.getElementById("writing-submit-btn");
+      btn.disabled = wc < 80;
+      btn.className = wc >= 80 ? "px-6 py-3 rounded-2xl bg-clay text-white font-bold text-sm" : "px-6 py-3 rounded-2xl bg-stone-300 text-stone-500 font-bold text-sm cursor-not-allowed";
+    }
+    function submitWriting() {
+      state.writingSubmitted = true;
+      document.getElementById("writing-textarea").disabled = true;
+      document.getElementById("writing-submit-btn").classList.add("hidden");
+      document.getElementById("writing-edit-btn").classList.remove("hidden");
+      document.getElementById("badge-writing").classList.remove("hidden");
+      saveSession();
+      showToast("Writing submitted!", "success");
+    }
+    function enableWritingEdit() {
+      state.writingSubmitted = false;
+      document.getElementById("writing-textarea").disabled = false;
+      document.getElementById("writing-submit-btn").classList.remove("hidden");
+      document.getElementById("writing-edit-btn").classList.add("hidden");
+      saveSession();
+    }
+    function resetWriting() {
+      state.writingText = "";
+      state.writingWordCount = 0;
+      state.writingSubmitted = false;
+      const ta = document.getElementById("writing-textarea");
+      ta.value = "";
+      ta.disabled = false;
+      handleWritingInput("");
+      document.getElementById("writing-submit-btn").classList.remove("hidden");
+      document.getElementById("writing-edit-btn").classList.add("hidden");
+      document.getElementById("badge-writing").classList.add("hidden");
+      saveSession();
+      showToast("Writing reset.", "info");
+    }
+
+    /* OPTIONAL SPEAKING (10) */
+    function currentSpeakingPrompt() { return SPEAKING_PROMPTS[state.speakingIndex]; }
+    function renderSpeaking() {
+      document.getElementById("speaking-counter").textContent = (state.speakingIndex + 1) + " / 10";
+      document.getElementById("speaking-question-text").textContent = currentSpeakingPrompt();
+      document.getElementById("speaking-transcript-box").value = state.speakingAnswers[state.speakingIndex] || "";
+      const corrBox = document.getElementById("speaking-correction-box");
+      if (corrBox) corrBox.value = state.speakingCorrections[state.speakingIndex] || "";
+      const qKey = String(state.speakingIndex);
+      const url = state.speakingAudioUrls[qKey];
+      const player = document.getElementById("speaking-audio-player");
+      const playBtn = document.getElementById("speaking-playback-btn");
+      if (player && playBtn) {
+        if (url) {
+          player.src = url;
+          player.classList.remove("hidden");
+          playBtn.disabled = false;
+          playBtn.className = "px-4 py-2 rounded-xl bg-sage hover:bg-sageDark text-white text-xs font-bold cursor-pointer";
+        } else {
+          player.removeAttribute("src");
+          player.classList.add("hidden");
+          playBtn.disabled = true;
+          playBtn.className = "px-4 py-2 rounded-xl bg-stone-200 text-stone-400 text-xs font-bold cursor-not-allowed";
+        }
+      }
+      const banner = document.getElementById("speaking-status-banner");
+      const submitBtn = document.getElementById("speaking-submit-btn");
+      const editBtn = document.getElementById("speaking-edit-btn");
+      const recordBtn = document.getElementById("speaking-record-btn");
+      if (banner && submitBtn && editBtn) {
+        banner.classList.toggle("hidden", !state.speakingSubmitted);
+        submitBtn.classList.toggle("hidden", state.speakingSubmitted);
+        editBtn.classList.toggle("hidden", !state.speakingSubmitted);
+      }
+      if (corrBox) corrBox.disabled = state.speakingSubmitted;
+      if (recordBtn) {
+        recordBtn.disabled = state.speakingSubmitted;
+        recordBtn.className = state.speakingSubmitted
+          ? "px-4 py-2 rounded-xl bg-stone-200 text-stone-400 text-xs font-bold cursor-not-allowed"
+          : "px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs font-bold";
+      }
+    }
+    function playbackSpeakingAudio() {
+      const player = document.getElementById("speaking-audio-player");
+      if (player && player.src) { player.currentTime = 0; player.play().catch(() => {}); }
+    }
+    function resetSpeakingCurrent() {
+      const qKey = String(state.speakingIndex);
+      state.speakingAnswers[state.speakingIndex] = "";
+      state.speakingCorrections[state.speakingIndex] = "";
+      if (state.speakingAudioUrls[qKey]) {
+        try { URL.revokeObjectURL(state.speakingAudioUrls[qKey]); } catch (e) {}
+        delete state.speakingAudioUrls[qKey];
+      }
+      saveSession();
+      renderSpeaking();
+      document.getElementById("speaking-status-msg").textContent = "Cleared. Tap Record Answer to try again.";
+    }
+    function saveSpeakingCorrection(v) {
+      state.speakingCorrections[state.speakingIndex] = v;
+      document.getElementById("badge-speaking").classList.remove("hidden");
+      saveSession();
+    }
+    async function toggleSpeakingRecording() {
+      const btn = document.getElementById("speaking-record-btn");
+      const statusEl = document.getElementById("speaking-status-msg");
+      if (state.speakingSubmitted) return;
+
+      if (state.speakingRecording) {
+        state.speakingRecording = false;
+        try { if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") state.mediaRecorder.stop(); } catch (e) {}
+        try { if (state.speechRecognizer) state.speechRecognizer.stop(); } catch (e) {}
+        if (btn) {
+          btn.textContent = "🎙️ Record Answer";
+          btn.className = "px-4 py-2 rounded-xl bg-clay hover:bg-clayDark text-white text-xs font-bold";
+        }
+        if (statusEl) statusEl.textContent = "Recording saved. Tap Playback to listen or submit when ready.";
+        return;
+      }
+
+      const qIdx = state.speakingIndex;
+      const qKey = String(qIdx);
+      state.mediaChunks = [];
+      let audioStarted = false;
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const recorder = new MediaRecorder(stream);
+          state.mediaRecorder = recorder;
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) state.mediaChunks.push(e.data); };
+          recorder.onstop = () => {
+            try {
+              const blob = new Blob(state.mediaChunks, { type: recorder.mimeType || "audio/webm" });
+              if (state.speakingAudioUrls[qKey]) { try { URL.revokeObjectURL(state.speakingAudioUrls[qKey]); } catch (err) {} }
+              state.speakingAudioUrls[qKey] = URL.createObjectURL(blob);
+            } catch (err) {}
+            stream.getTracks().forEach(t => t.stop());
+            renderSpeaking();
+          };
+          recorder.start();
+          audioStarted = true;
+        } catch (err) {
+          showToast("Microphone access denied or unavailable.", "error");
+        }
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let speechStarted = false;
+      if (SpeechRec) {
+        try {
+          const rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.continuous = true;
+          rec.interimResults = true;
+          const existing = (state.speakingAnswers[qIdx] || "").trim();
+          rec.onresult = (event) => {
+            let transcript = "";
+            for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript + " ";
+            const combined = (existing ? existing + " " : "") + transcript.trim();
+            state.speakingAnswers[qIdx] = combined;
+            const box = document.getElementById("speaking-transcript-box");
+            if (box && state.speakingIndex === qIdx) box.value = combined;
+            saveSession();
+          };
+          rec.onerror = () => {};
+          rec.start();
+          state.speechRecognizer = rec;
+          speechStarted = true;
+        } catch (err) {}
+      }
+
+      if (!audioStarted && !speechStarted) {
+        if (statusEl) statusEl.textContent = "Microphone recording is not supported or was blocked in this browser.";
+        return showToast("Could not start recording. Check microphone permissions.", "error");
+      }
+
+      state.speakingRecording = true;
+      if (btn) {
+        btn.textContent = "⏹️ Stop Recording";
+        btn.className = "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold animate-pulse";
+      }
+      if (statusEl) statusEl.textContent = "Listening... Speak your answer clearly, then tap Stop Recording.";
+    }
+    function submitSpeaking() {
+      const answered = state.speakingAnswers.filter((a, i) => (a && a.trim()) || (state.speakingCorrections[i] && state.speakingCorrections[i].trim())).length;
+      if (answered === 0) return showToast("Please record at least one speaking answer before submitting.", "error");
+      state.speakingSubmitted = true;
+      const banner = document.getElementById("speaking-status-banner");
+      if (banner) banner.textContent = "✓ Submitted (" + answered + " / 10)";
+      document.getElementById("badge-speaking").classList.remove("hidden");
+      saveSession();
+      renderSpeaking();
+      showToast("Speaking practice submitted!", "success");
+    }
+    function enableSpeakingEdit() { state.speakingSubmitted = false; saveSession(); renderSpeaking(); }
+    function nextSpeakingPrompt() { state.speakingIndex = (state.speakingIndex + 1) % 10; saveSession(); renderSpeaking(); }
+    function prevSpeakingPrompt() { state.speakingIndex = (state.speakingIndex - 1 + 10) % 10; saveSession(); renderSpeaking(); }
+
+    /* PROGRESS & SUMMARY */
+    function updateProgress() {
+      const done = [state.quizSubmitted, state.typeInSubmitted, state.pastSubmitted, state.opinionSubmitted].filter(Boolean).length;
+      document.getElementById("header-progress-badge").textContent = done + " / 4 Required";
+    }
+
+    function updateSummary() {
+      const allDone = state.quizSubmitted && state.typeInSubmitted && state.pastSubmitted && state.opinionSubmitted;
+      const requiredTotal = state.quizScore + state.pastScore;
+      const pct = Math.round((requiredTotal / 20) * 100);
+      document.getElementById("summary-locked-banner").classList.toggle("hidden", allDone);
+      document.getElementById("report-student-name").textContent = state.studentName || "Student";
+      document.getElementById("report-date").textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      document.getElementById("report-quiz-score").textContent = state.quizScore + " / 15";
+      document.getElementById("report-past-score").textContent = state.pastScore + " / 5";
+      document.getElementById("report-verbs-score").textContent = state.verbsSubmitted ? (state.verbsScore + " / 80") : "Not submitted";
+      document.getElementById("report-total-percent").textContent = pct + "% (" + requiredTotal + "/20)";
+
+      ["btn-share-whatsapp", "btn-save-pdf"].forEach(id => {
+        const b = document.getElementById(id);
+        b.disabled = !allDone;
+        b.className = allDone ? "flex-1 py-4 rounded-2xl bg-clay hover:bg-clayDark text-white font-bold cursor-pointer shadow-md" : "flex-1 py-4 rounded-2xl bg-stone-200 text-stone-400 font-bold cursor-not-allowed";
+      });
+    }
+
+    function buildPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) return null;
+      const doc = new window.jspdf.jsPDF();
+      const total = state.quizScore + state.pastScore;
+      const maxTotal = 20;
+      const pct = Math.round((total / maxTotal) * 100);
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const contentWidth = pageWidth - margin * 2;
+      let y = 15;
+
+      function ensureSpace(needed) {
+        if (y + needed > pageHeight - 16) { doc.addPage(); y = 18; }
+      }
+      function addSectionBanner(title) {
+        ensureSpace(14);
+        doc.setFillColor(245, 239, 230);
+        doc.roundedRect(margin, y, contentWidth, 9, 2, 2, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(44, 42, 41);
+        doc.text(title, margin + 4, y + 6.2);
+        y += 14;
+      }
+      function addWrappedText(text, opts) {
+        const { font = "helvetica", style = "normal", size = 9.5, color = [44, 42, 41], lineHeight = 4.6, indent = 0, spaceAfter = 2.5 } = opts || {};
+        doc.setFont(font, style);
+        doc.setFontSize(size);
+        doc.setTextColor(color[0], color[1], color[2]);
+        const lines = doc.splitTextToSize(text, contentWidth - indent);
+        lines.forEach(line => { ensureSpace(lineHeight + 2); doc.text(line, margin + indent, y); y += lineHeight; });
+        y += spaceAfter;
+      }
+
+      doc.setFillColor(200, 109, 81);
+      doc.rect(0, 0, pageWidth, 34, "F");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.setTextColor(255, 255, 255);
+      doc.text(STORY_TITLE, margin, 16);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text("English House 101 by Ahmad Dahlan (Alan)", margin, 25);
+
+      y = 44;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.setTextColor(44, 42, 41);
+      doc.text("Student: " + (state.studentName || "Student") + "   |   Graded Score: " + total + "/" + maxTotal + " (" + pct + "%)", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(110, 106, 102);
+      doc.text("Date: " + new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + "   |   Quiz: " + state.quizScore + "/15   |   Simple Past: " + state.pastScore + "/5" + (state.verbsSubmitted ? "   |   Verbs (Opt): " + state.verbsScore + "/80" : ""), margin, y);
+      y += 8;
+
+      addSectionBanner("1. Reading Passage");
+      STORY_PARAGRAPHS.forEach(p => addWrappedText(p, { font: "times", size: 9.8, lineHeight: 4.7, spaceAfter: 3 }));
+
+      y += 2;
+      addSectionBanner("2. Reading Comprehension (" + state.quizScore + " / 15)");
+      QUIZ_QUESTIONS.forEach((item, qi) => {
+        const picked = state.quizAnswers[qi];
+        const pickedText = picked !== null && picked !== undefined ? item.options[picked] : "(No answer)";
+        const correctText = item.options[item.answer];
+        const ok = picked === item.answer;
+        addWrappedText((qi + 1) + ". " + item.q, { style: "bold", size: 9.2, spaceAfter: 0.8 });
+        addWrappedText((ok ? "[OK] " : "[X] ") + "Your answer: " + pickedText + (ok ? "" : "   |   Correct: " + correctText), { size: 8.8, indent: 3, color: ok ? [22, 101, 52] : [185, 28, 28], spaceAfter: 2.5 });
+      });
+
+      y += 2;
+      addSectionBanner("3. Type-In Questions (10)");
+      TYPEIN_QUESTIONS.forEach((q, i) => {
+        addWrappedText((i + 1) + ". " + q, { style: "bold", size: 9, spaceAfter: 0.8 });
+        addWrappedText(state.typeInAnswers[i] || "(No answer)", { size: 8.8, indent: 3, color: [60, 56, 53], spaceAfter: 2.5 });
+      });
+
+      y += 2;
+      addSectionBanner("4. Simple Past Tense Practice (" + state.pastScore + " / 5)");
+      PAST_PRACTICE_ITEMS.forEach((item, i) => {
+        const a = (state.pastAnswers[i] || "").trim() || "(blank)";
+        const ok = a.toLowerCase() === item.answer;
+        addWrappedText((i + 1) + ". " + item.before + " " + a + " (" + item.verb + ") " + item.after + (ok ? " [OK]" : " [Correct: " + item.answer + "]"), { size: 9, color: ok ? [22, 101, 52] : [185, 28, 28], spaceAfter: 2 });
+      });
+
+      y += 2;
+      addSectionBanner("5. Opinion & Discussion (5)");
+      OPINION_QUESTIONS.forEach((q, i) => {
+        addWrappedText((i + 1) + ". " + q, { style: "bold", size: 9, spaceAfter: 0.8 });
+        addWrappedText(state.opinionAnswers[i] || "(No answer)", { size: 8.8, indent: 3, color: [60, 56, 53], spaceAfter: 2.5 });
+      });
+
+      if (state.verbsSubmitted) {
+        y += 2;
+        addSectionBanner("6. Irregular Verbs Practice — Optional (" + state.verbsScore + " / 80)");
+        VERBS_40.forEach((v, i) => {
+          const a2 = (state.verbAnswers[i].v2 || "").trim() || "(blank)";
+          const a3 = (state.verbAnswers[i].v3 || "").trim() || "(blank)";
+          const ok2 = v.v2.includes(a2.toLowerCase());
+          const ok3 = v.v3.includes(a3.toLowerCase());
+          addWrappedText((i + 1) + ". " + v.v1 + "  ->  V2: " + a2 + (ok2 ? " [OK]" : " [" + v.v2[0] + "]") + "   |   V3: " + a3 + (ok3 ? " [OK]" : " [" + v.v3[0] + "]"), { size: 8.8, color: (ok2 && ok3) ? [22, 101, 52] : [185, 28, 28], lineHeight: 4.3, spaceAfter: 1.4 });
+        });
+      }
+
+      if (state.writingText && state.writingText.trim()) {
+        y += 2;
+        addSectionBanner("7. Writing Practice (" + state.writingWordCount + " words)");
+        addWrappedText(state.writingText.trim(), { font: "times", size: 9.5, lineHeight: 4.6, spaceAfter: 3 });
+      }
+
+      const hasSpeaking = state.speakingAnswers.some((a, i) => (a && a.trim()) || (state.speakingCorrections[i] && state.speakingCorrections[i].trim()));
+      if (hasSpeaking) {
+        y += 2;
+        addSectionBanner("8. Speaking Practice (Transcripts & Corrections)");
+        SPEAKING_PROMPTS.forEach((q, i) => {
+          const tr = (state.speakingAnswers[i] || "").trim();
+          const cr = (state.speakingCorrections[i] || "").trim();
+          if (!tr && !cr) return;
+          addWrappedText((i + 1) + ". " + q, { style: "bold", size: 9, spaceAfter: 0.8 });
+          if (tr) addWrappedText("Voice Transcript: " + tr, { size: 8.7, indent: 3, color: [60, 56, 53], spaceAfter: 0.8 });
+          if (cr) addWrappedText("Correction: " + cr, { size: 8.7, indent: 3, color: [168, 82, 56], spaceAfter: 2.2 });
+        });
+      }
+
+      return doc;
+    }
+
+    function sendResultsToGmail(actionName, doc) {
+      if (!scriptUrl) return;
+      let pdfBase64 = "";
+      if (doc && typeof doc.output === "function") {
+        pdfBase64 = (doc.output("datauristring").split(",")[1]) || "";
+      }
+      fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          lessonTitle: STORY_TITLE,
+          action: actionName,
+          studentName: state.studentName || "Student",
+          quizScore: state.quizScore + "/15",
+          pastScore: state.pastScore + "/5",
+          verbsScore: state.verbsSubmitted ? (state.verbsScore + "/80") : "Optional / Not submitted",
+          typeInAnswers: state.typeInAnswers.map((a, i) => (i + 1) + ". " + a).join("\n"),
+          opinionAnswers: state.opinionAnswers.map((a, i) => (i + 1) + ". " + a).join("\n"),
+          writingText: state.writingSubmitted ? state.writingText : "",
+          pdfFileName: "Abbasid_Caliphate_" + (state.studentName || "Student").replace(/\W+/g, "_") + ".pdf",
+          pdfBase64
+        })
+      }).catch(() => {});
+    }
+
+    function savePDFToDevice() {
+      const doc = buildPDF();
+      sendResultsToGmail("Save PDF", doc);
+      if (doc) doc.save("Abbasid_Caliphate_Result.pdf");
+      showToast(scriptUrl ? "PDF saved & posted to /exec!" : "PDF saved!", "success");
+    }
+
+    function sendTestEmail() {
+      if (!scriptUrl) return showToast("Paste your Apps Script /exec URL into DEFAULT_SCRIPT_URL in JS to enable Gmail sending.", "info");
+      const doc = buildPDF();
+      sendResultsToGmail("Test Email", doc);
+      showToast("Test POST sent to /exec! Check your Gmail inbox.", "success");
+    }
+
+    function shareOnWhatsAppAsPDF() {
+      const doc = buildPDF();
+      sendResultsToGmail("Share WhatsApp", doc);
+      if (doc) doc.save("Abbasid_Caliphate_Result.pdf");
+      const total = state.quizScore + state.pastScore;
+      const msg = encodeURIComponent("*The Abbasid Caliphate: Golden Age of Baghdad - Result*\nStudent: " + (state.studentName || "Student") + "\nGraded Total: " + total + "/20" + (state.verbsSubmitted ? ("\nIrregular Verbs (Optional): " + state.verbsScore + "/80") : ""));
+      window.open("https://wa.me/?text=" + msg, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
